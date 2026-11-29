@@ -983,7 +983,7 @@
     /* 29.11.: Seite (1/2, nur bei aktiver Verteilung) + Muster nach Regel 169 → versteckte Felder seite_variante, typ_hauptmuster, typ_nebenmuster */
     var hn = hauptNeben();
     p.set('typ_hauptmuster', hn.haupt);
-    p.set('typ_nebenmuster', hn.neben);
+    p.set('typ_nebenmuster', hn.neben || '-');   /* leer überschreibt in GHL alte Werte nicht → '-' = keins */
     if(seiteNr()) p.set('seite_variante', seiteNr());
     var ifr = document.createElement('iframe');
     ifr.src = 'https://api.leadconnectorhq.com/widget/form/'+FORM_ID+'?'+p.toString();
