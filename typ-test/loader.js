@@ -34,12 +34,14 @@
   function sv(neu) { try { if (neu === undefined) return localStorage.getItem('seite_variante') || ''; if (neu) localStorage.setItem('seite_variante', neu); else localStorage.removeItem('seite_variante'); } catch (e) {} return ''; }
   if (V6 && seiteRoh === 'lp.html') {
     try { localStorage.setItem('typ_weg', TEST_2 ? '2' : '1'); } catch (e) {}
+    var LP_ZWANG = (location.search.match(/[?&]seite=([12])(&|$)/) || [])[1] || '';   /* 29.11. Test: /typ-test?seite=2 legt die Seite für dieses Gerät fest */
     if (TEST_2) sv('2');
+    else if (LP_ZWANG) sv(LP_ZWANG);
     else if (SPLIT_5050) { if (!/^[12]$/.test(sv())) sv(zufall()); }
     else sv(null);
   }
   var SEITE_ZWANG = (location.search.match(/[?&](?:s|seite)=([12])(&|$)/) || [])[1] || '';
-  if (V6 && seiteRoh === 'danke.html' && (SEITE_ZWANG || SPLIT_5050) && !/\/typ-test-danke-2(\/|$)/.test(location.pathname)) {
+  if (V6 && seiteRoh === 'danke.html' && (SEITE_ZWANG || SPLIT_5050 || /^[12]$/.test(sv())) && !/\/typ-test-danke-2(\/|$)/.test(location.pathname)) {
     var s5 = SEITE_ZWANG || sv();
     if (!/^[12]$/.test(s5)) s5 = zufall();
     if (SPLIT_5050 && !/[?&]seite=/.test(location.search)) sv(s5);   /* ?seite= ist nur Vorschau und wird nicht gemerkt */
