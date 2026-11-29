@@ -42,9 +42,14 @@
   }
   var SEITE_ZWANG = (location.search.match(/[?&](?:s|seite)=([12])(&|$)/) || [])[1] || '';
   if (V6 && seiteRoh === 'danke.html' && (SEITE_ZWANG || SPLIT_5050 || /^[12]$/.test(sv())) && !/\/typ-test-danke-2(\/|$)/.test(location.pathname)) {
-    var s5 = SEITE_ZWANG || sv();
-    if (!/^[12]$/.test(s5)) s5 = zufall();
-    if (SPLIT_5050 && !/[?&]seite=/.test(location.search)) sv(s5);   /* ?seite= ist nur Vorschau und wird nicht gemerkt */
+    /* 29.11. nach Live-Prüfung: Verteilt wird NUR beim Test auf /typ-test (dort gesetzt, kommt als Feld nach GHL).
+       Kurs-Eingang (typ_eingang = kurs) und Links ohne Seite (alte Kontakte, anderes Gerät) bleiben auf Seite 1 –
+       sonst fehlt dort das Kurs-Tracking und das Feld seite_variante wäre leer. Nichts davon wird gemerkt. */
+    var eing = ''; try { eing = localStorage.getItem('typ_eingang') || ''; } catch (e) {}
+    var s5 = SEITE_ZWANG || (eing === 'kurs' ? '1' : sv());
+    var gemerkt = /^[12]$/.test(s5) && !!SEITE_ZWANG;
+    if (!/^[12]$/.test(s5)) s5 = '1';
+    if (SPLIT_5050 && gemerkt && !/[?&]seite=/.test(location.search)) sv(s5);   /* ?seite= ist nur Vorschau und wird nicht gemerkt */
     url = base + (s5 === '2' ? 'v6/danke-b.html' : 'v6/danke.html');
     window.DANKE_FASSUNG = s5 === '2' ? 'b' : 'a';
   } else if (V6 && seiteRoh === 'danke.html') {
