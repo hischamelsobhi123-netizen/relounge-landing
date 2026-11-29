@@ -29,7 +29,7 @@
      Die Seite steht in localStorage „seite_variante“ und am Ende der Test-Zusammenfassung („| Seite: 2“).
      Links aus Nachrichten (Ergebnispass): &s={{contact.seite_variante}} zeigt dieselbe Seite auf jedem Gerät.
      Vorschau ohne Verteilung: /typ-test-danke?seite=2&test=1 */
-  var SPLIT_5050 = false;
+  var SPLIT_5050 = true;   /* 29.11.2026: eingeschaltet nach Testlauf (Ramy + Hischam „heute online“) */
   function zufall() { var a = new Uint8Array(1); try { crypto.getRandomValues(a); } catch (e) { a[0] = Math.floor(Math.random() * 256); } return (a[0] % 2) ? '2' : '1'; }
   function sv(neu) { try { if (neu === undefined) return localStorage.getItem('seite_variante') || ''; if (neu) localStorage.setItem('seite_variante', neu); else localStorage.removeItem('seite_variante'); } catch (e) {} return ''; }
   if (V6 && seiteRoh === 'lp.html') {

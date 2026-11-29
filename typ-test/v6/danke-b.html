@@ -346,6 +346,7 @@
   var TELEFON    = !!window.S2_TELEFON;           /* Telefon zusätzlich zu Zoom? Aus = nur Zoom. An = Texte + Videos „zoom-oder-telefon“. */
   var HISCHAM_SATZ = window.S2_HISCHAM_SATZ !== false;   /* Hischam 29.11.: „bitte einschalten, er stimmt“ */
   var VTEIL      = TELEFON ? '-zoom-oder-telefon' : '-zoom';
+  var WA_BESTAETIGUNG = !!window.S2_WA_BESTAETIGUNG;   /* true, sobald WhatsApp-Vorlage typ2_termin_bestaetigt freigegeben + im Ablauf ist (dann Rangehen-Video + WhatsApp-Satz) */
   var WA_NUMMER  = String(window.S2_WA_NUMMER || '').replace(/\D/g,'').replace(/^00/,'');   /* WhatsApp an Ramy, z. B. 4915112345678. Leer = Knopf aus. */
   var KAL_ID     = window.S2_KAL_ID || 'DSTt8vIzLbpJ3oJgKtix';   /* „Typ-Test · Vertiefung · 45 Min (Zoom)“ (Ramy 28.11.: steht schon) */
   var KURS_URL   = 'https://hischamelsobhi.de/kompaktkurs-v7k3';
@@ -560,11 +561,13 @@
     if(gebucht) return; gebucht = true;
     $('leiste').classList.remove('an'); document.body.classList.remove('mitLeiste');
     $('gKopf').hidden = true; $('kalAlt').hidden = true; $('waRamy').hidden = true;
-    $('kalKopf').innerHTML = '✓ Dein Ergebnis-Gespräch mit Ramy ist eingetragen<span>Den ' + (TELEFON ? 'Termin' : 'Zoom-Link') + ' bekommst du per E-Mail und WhatsApp. Antworte auf die WhatsApp bitte kurz mit „Ja“.</span>';
-    /* Hischams 20-Sekunden-Video „Rangehen“ (29.11.) direkt unter der Bestätigung */
-    var rg = document.createElement('div'); rg.className = 'rgeh'; rg.innerHTML = '<div class="vwrap"><div class="ar"></div></div>';
+    $('kalKopf').innerHTML = '✓ Dein Ergebnis-Gespräch mit Ramy ist eingetragen<span>' + (WA_BESTAETIGUNG
+      ? 'Den ' + (TELEFON ? 'Termin' : 'Zoom-Link') + ' bekommst du per E-Mail und WhatsApp. Antworte auf die WhatsApp bitte kurz mit „Ja“.'
+      : 'Die Bestätigung mit dem ' + (TELEFON ? 'Termin' : 'Zoom-Link') + ' bekommst du per E-Mail.') + '</span>';
+    /* Hischams 20-Sekunden-Video „Rangehen“ (29.11.) – verspricht eine WhatsApp mit „Ja“-Antwort, darum erst an, wenn die Vorlage freigegeben ist */
+    if(WA_BESTAETIGUNG){ var rg = document.createElement('div'); rg.className = 'rgeh'; rg.innerHTML = '<div class="vwrap"><div class="ar"></div></div>';
     $('kalKopf').parentNode.insertBefore(rg, $('kalKopf').nextSibling);
-    videoFassade(rg.querySelector('.ar'), S2_MEDIA + 'danke-rangehen.mp4', S2_MEDIA + 'danke-rangehen.jpg', '▶ Hischam: so geht es jetzt weiter', '0:21 Min', 'vrangehen');
+    videoFassade(rg.querySelector('.ar'), S2_MEDIA + 'danke-rangehen.mp4', S2_MEDIA + 'danke-rangehen.jpg', '▶ Hischam: so geht es jetzt weiter', '0:21 Min', 'vrangehen'); }
     if(frisch){ [500, 1400].forEach(function(t){ setTimeout(function(){ $('kalKopf').scrollIntoView({block:'start'}); }, t); }); }
     else { var kb = document.querySelector('#kal .kal-box'); if(kb) kb.hidden = true; }
   }
