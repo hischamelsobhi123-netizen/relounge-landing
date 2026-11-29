@@ -3,9 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dein Ergebnis | Facharzt Hischam El-Sobhi</title>
-<!-- SEITE 2 (A/B-Test ab 26.11., Ramy): Kalender direkt unter dem Ergebnis, Video darunter, „Unser Team ruft dich an“ mit Foto.
-     Keine Minuten-/Uhrzeit-Zusage. Selbst buchen raus seit 27.11., Kurs ist der Hauptweg. Fassung a = danke.html. -->
+<title>Dein Ergebnis | Zentrum für Gesundheit</title>
 <meta name="robots" content="noindex">
 <style>
   :root{
@@ -192,85 +190,132 @@
   .section-wrap,.row-wrap,.col-wrap,.fullSection,.fullRow,.fullColumn{
     padding:0 !important;margin:0 !important;max-width:100% !important;width:100% !important;
     background:transparent !important;border:0 !important}
+
+  /* ===== SEITE 2 nach Hischams Liste 169 (28.11.2026) ===== */
+  .hero h1.s2{text-transform:none;font-size:clamp(1.4rem,5.8vw,2.1rem);}
+  .hero .zwei{max-width:600px;margin:12px auto 0;font-size:1.06rem;color:var(--ink2);}
+  .gesagt{padding:20px 0 4px;}
+  .gesagt h2{font-weight:800;font-size:1.1rem;text-align:center;margin-bottom:10px;}
+  .zitat{max-width:600px;margin:0 auto 10px;background:var(--soft);border-left:5px solid var(--green);border-radius:14px;padding:14px 16px;font-size:1.06rem;line-height:1.45;color:var(--ink2);}
+  .zitat small{display:block;margin-top:6px;font-size:.86rem;color:var(--green-d);font-weight:800;}
+  .mit{max-width:600px;margin:14px auto 0;background:#fff;border:2px dashed var(--green);border-radius:16px;padding:14px 16px;font-size:1.04rem;line-height:1.45;}
+  .mit b{color:var(--green-d);}
+  .rkopf{display:flex;gap:14px;align-items:center;margin-top:14px;}
+  .rbild{flex-shrink:0;position:relative;width:96px;height:96px;border-radius:50%;overflow:hidden;background:linear-gradient(150deg,#2fb46b,#178048);color:#fff;font-weight:800;font-size:2.4rem;display:flex;align-items:center;justify-content:center;border:3px solid var(--green-bg);}
+  .rbild img{width:100%;height:100%;object-fit:cover;}
+  .rbild.clip{cursor:pointer;}
+  .rbild.clip::after{content:"▶";position:absolute;right:4px;bottom:4px;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--green-d);font-size:.9rem;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.25);}
+  .rsatz{font-size:1.02rem;line-height:1.4;color:var(--ink2);}
+  .rsatz b{display:block;font-size:1.1rem;color:var(--ink);}
+  .rclip{margin-top:14px;}
+  .rclip .vwrap,.rgeh .vwrap{margin:0;border-radius:14px;box-shadow:0 12px 30px rgba(15,45,32,.18);}
+  .rclip .vunter{text-align:center;font-size:.84rem;color:var(--muted);font-weight:600;margin-top:8px;}
+  .rgeh{margin:4px 0 14px;}
+  .gmeta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+  .gmeta span{background:var(--green-bg);color:var(--green-d);font-weight:800;font-size:.86rem;padding:6px 12px;border-radius:30px;}
+  ol.gdrei{margin:14px 0 0;padding-left:0;list-style:none;counter-reset:g;display:grid;gap:10px;}
+  ol.gdrei li{counter-increment:g;position:relative;padding-left:40px;font-size:1.04rem;line-height:1.4;}
+  ol.gdrei li::before{content:counter(g);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:9px;background:var(--green);color:#fff;font-weight:800;font-size:.9rem;display:flex;align-items:center;justify-content:center;}
+  .gnix{margin-top:12px;font-weight:700;}
+  .wabtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:560px;margin:14px auto 0;min-height:60px;background:#fff;color:#128c4a;border:2px solid #25d366;border-radius:18px;font-weight:800;font-size:1.08rem;text-decoration:none;}
+  .klein{margin-top:14px;font-size:.84rem;color:var(--muted);line-height:1.45;}
+  .nrzeile{max-width:560px;margin:12px auto 0;text-align:center;font-size:.95rem;color:var(--ink2);}
+  .nrzeile a{color:var(--green-d);font-weight:800;}
+  .vmsec{padding:20px 0 4px;}
+  .vmsec h2,.v12 h2{font-weight:800;font-size:clamp(1.1rem,4.4vw,1.4rem);text-align:center;margin-bottom:10px;}
+  .v12{padding:26px 0 6px;}
+  .kurs2{max-width:620px;margin:22px auto 0;text-align:center;background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:18px 16px;}
+  .kurs2 b{display:block;font-size:1.08rem;}
+  .kurs2 p{color:var(--muted);font-size:.96rem;margin-top:4px;}
+  .kurs2 a{display:inline-block;margin-top:10px;font-weight:800;color:var(--green-d);text-decoration:underline;text-underline-offset:3px;}
+  .probe{position:fixed;top:0;left:0;right:0;z-index:80;background:#fff3cd;color:#5c4400;font-size:.8rem;padding:4px 10px;text-align:center;}
 </style>
 </head>
 <body>
+<!-- SEITE 2 · Neufassung nach Hischams Liste 169 + Nachtrag 170 (28.11.2026).
+     Aufbau: Ergebnis (Hauptmuster) → „Du hast gesagt“ → Muster-Video → mitlaufendes Muster →
+     Gespräch mit Ramy (45 Min., Kalender) → 12-Minuten-Video → Kurzkurs. Seite 1 = danke.html bleibt unverändert. -->
 
 <div class="topbar"><div class="in"><img src="https://hischamelsobhi123-netizen.github.io/relounge-landing/assets-enm/logo-zfg.webp" width="200" height="112" alt="Zentrum für Gesundheit"> Zentrum für Gesundheit</div></div>
 
-<!-- 21.11. (Ramy): Ein Weg nach vorn. Ergebnis → Hischam erklärt die Typen (professionelles Studio-Video) →
-     kostenloses Kurz-Gespräch, groß und animiert. Erst NACH der Buchung kommt der Kompaktkurs als Geschenk
-     (wer so in den Kurs kommt, sieht dort keine „Termin buchen“-Knöpfe mehr, Kurs-Parameter g=1). -->
 <section class="hero" id="top">
   <div class="wrap">
-    <h1>Geschafft — <span>hier ist dein Ergebnis</span></h1>
+    <h1 class="s2" id="kopf">Dein Ergebnis</h1>
     <div class="res" id="res">
       <div class="bu" id="resBu">?</div>
       <div>
         <div class="t" id="resT">Dein Muster</div>
-        <div class="s" id="resS">Dein Ergebnis ist gespeichert.</div>
+        <div class="s" id="resS">Dein Ergebnis ist unterwegs.</div>
       </div>
     </div>
-    <a class="gcta" id="ctaOben" href="#gespraech" hidden><span>Termin wählen</span></a>
-    <div id="obenGebucht" hidden></div>
   </div>
 </section>
 
-
-
-<section class="vsec" id="erklaer">
+<section class="gesagt" id="gesagt" hidden>
   <div class="wrap">
-    <h2>Hischam erklärt dir, was hinter deinem Muster steckt</h2>
-    <p class="vsub">12 Minuten, die vieles erklären. Schau es dir am besten in Ruhe bis zum Ende an.</p>
-    <div class="vwrap"><div class="ar" id="vbox"></div></div>
+    <h2>Du hast gesagt:</h2>
+    <div id="zitate"></div>
   </div>
 </section>
-<section class="anrufsec">
+
+<section class="vmsec" id="musterVideo" hidden>
   <div class="wrap">
-    <div class="anruf gross" id="anruf">
-      <img src="https://hischamelsobhi123-netizen.github.io/relounge-landing/assets-enm/team.webp" alt="Unser Team" width="120" height="120">
-      <div>
-        <b>Unser Team ruft dich an</b>
-        <p id="anrufText">Innerhalb von 24 Stunden meldet sich unser Team bei dir, um dein Ergebnis mit dir zu besprechen. Wir rufen von <b>05763 5350124</b> an.</p>
-      </div>
-    </div>
-    <a class="speichern" id="nrSpeichern" href="https://coaching.hischamelsobhi.de/praxis-el-sobhi.vcf"><span class="sp-i" aria-hidden="true">📲</span><span class="sp-t"><b>Jetzt unsere Nummer einspeichern</b><small>Damit du uns erkennst, wenn wir anrufen: <span class="sp-nr">05763 5350124</span></small><em class="sp-ok" id="nrOk" hidden>✓ Danke! Dann weißt du gleich, dass wir es sind.</em></span></a>
+    <h2 id="vmTitel">Hischam erklärt dir dein Muster</h2>
+    <div class="vwrap"><div class="ar" id="vmbox"></div></div>
+    <div class="mit" id="mit" hidden></div>
   </div>
 </section>
+
 <section class="gesp" id="gespraech">
   <div class="wrap">
     <div class="gbox" id="gbox">
       <div id="gKopf">
         <div class="gk">Dein nächster Schritt</div>
-        <h2>Lass uns gemeinsam auf <em>deine Situation</em> schauen</h2>
-        <p class="gwarum">Im <b>Vertiefungsgespräch</b> nehmen wir uns rund 45 Minuten Zeit nur für dich, ganz entspannt per Zoom. Wir hören zu, schauen auf dein Muster und deine Geschichte und sagen dir ehrlich, was wir sehen.</p>
-        <ul class="gpunkte">
-          <li>Kostenlos und unverbindlich</li>
-          <li>Du musst dich zu nichts entscheiden</li>
-          <li>Ein erster Schritt: Ob und wie es weitergeht, entscheidest du danach in Ruhe</li>
-          <li>Bequem von zu Hause, per Zoom</li>
-        </ul>
+        <h2>Dein Ergebnis-Gespräch <em>mit Ramy</em></h2>
+        <div class="gmeta"><span>45 Minuten</span><span>kostenlos</span><span id="kanal">per Zoom</span></div>
+        <div class="rkopf">
+          <div class="rbild" id="rbild" aria-label="Ramy">R</div>
+          <div class="rsatz"><b>Hallo, ich bin Ramy.</b>Ich führe die Ergebnis-Gespräche im Zentrum für Gesundheit in Uchte.</div>
+        </div>
+        <div class="rclip" id="rclip" hidden><div class="vwrap"><div class="ar" id="rbox"></div></div><div class="vunter">1 Minute: Ramy und Hischam erklären, wie dein Gespräch abläuft.</div></div>
+        <ol class="gdrei">
+          <li>Ihr geht deine Antworten durch und das, was du schon versucht hast.</li>
+          <li>Du erfährst, wie unser Weg bei deinem Muster aussieht.</li>
+          <li>Wenn es passt, zeigt Ramy dir, wie die Begleitung abläuft und was sie kostet. Du entscheidest in Ruhe, gern auch nach dem Gespräch.</li>
+        </ol>
+        <p class="gnix">Du brauchst nichts vorzubereiten.</p>
       </div>
       <div class="kal" id="kal">
-        <div class="kal-kopf" id="kalKopf">👇 Wähle hier deine Zeit<span>Dauert etwa eine Minute. Weitere Tage: oben im Kalender mit dem Pfeil › blättern.</span></div>
-        <div class="kal-box"><div class="kal-laden" id="kalLaden"><i></i>Freie Zeiten werden geladen …</div><iframe id="kalFrame" title="Vertiefungsgespräch wählen" scrolling="no"></iframe></div>
-        <p class="kal-alt" id="kalAlt">Keine passende Zeit dabei? Antworte einfach auf unsere Mail oder WhatsApp, wir finden eine Lösung.</p>
+        <div class="kal-kopf" id="kalKopf">👇 Such dir hier deine Zeit aus<span>Dauert etwa eine Minute.</span></div>
+        <div class="kal-box"><div class="kal-laden" id="kalLaden"><i></i>Freie Zeiten werden geladen …</div><iframe id="kalFrame" title="Ergebnis-Gespräch wählen" scrolling="no"></iframe></div>
+        <p class="kal-alt" id="kalAlt">Kein passender Termin? Schreib Ramy kurz, ihr findet eine Zeit.</p>
       </div>
+      <a class="wabtn" id="waRamy" href="#" target="_blank" rel="noopener" hidden>💬 Lieber schreiben: WhatsApp an Ramy</a>
+      <p class="klein" id="klein">kostenlos · unverbindlich · Ramy führt das Gespräch, keine ärztliche Beratung.<span id="hischamSatz" hidden> Bevor bei uns jemand startet, schaut sich Hischam jeden Fall persönlich an.</span></p>
     </div>
-    <p class="gnoch" id="gNoch">Du musst nichts weiter tun: Unser Team meldet sich ohnehin in den nächsten 24 Stunden bei dir.</p>
+    <p class="nrzeile">Ramy meldet sich auch kurz bei dir, von <b>05763 5350124</b>. <a id="nrSpeichern" href="https://coaching.hischamelsobhi.de/praxis-el-sobhi.vcf">Nummer einspeichern</a><span id="nrOk" hidden> ✓</span></p>
+  </div>
+</section>
+
+<section class="v12" id="erklaer">
+  <div class="wrap">
+    <h2>Mehr Hintergrund: Hischam erklärt die drei Muster</h2>
+    <p class="vsub">12 Minuten, in Ruhe zum Anschauen.</p>
+    <div class="vwrap"><div class="ar" id="vbox"></div></div>
+    <div class="kurs2" id="kurs2">
+      <b>Hischams kostenloser Kurzkurs</b>
+      <p>Wenn du tiefer einsteigen möchtest: kurze Videos, warum dein Körper festhält.</p>
+      <a id="kursLink" href="https://hischamelsobhi.de/kompaktkurs-v7k3">Zum Kurzkurs →</a>
+    </div>
   </div>
 </section>
 
 <section class="steps">
   <div class="wrap">
-    <h2>So geht es weiter</h2>
-    <div class="st"><div class="n">1</div><div><b>Wir rufen dich an</b><p>Unser Team meldet sich innerhalb von 24 Stunden und bespricht dein Ergebnis mit dir.</p></div></div>
-    <div class="st"><div class="n">2</div><div><b>Du schaust Hischams Erklärung</b><p>12 Minuten Video, direkt hier auf der Seite.</p></div></div>
-    <div class="st"><div class="n">3</div><div><b>Wenn du mehr willst: Vertiefungsgespräch</b><p>Rund 45 Minuten per Zoom: dein Muster, deine Geschichte und ob eine ärztliche Begleitung zu dir passt. Wenn nicht, ist das völlig in Ordnung.</p></div></div>
-    <a class="bericht" id="berichtLink" href="https://hischamelsobhi123-netizen.github.io/relounge-landing/typ-test/bericht.html" target="_blank" rel="noopener">📄 Deinen ausführlichen Typ-Bericht öffnen (zum Speichern &amp; Weiterleiten)</a>
+    <a class="bericht" id="berichtLink" href="https://hischamelsobhi123-netizen.github.io/relounge-landing/typ-test/bericht.html" target="_blank" rel="noopener">📄 Deinen ausführlichen Typ-Bericht öffnen</a>
     <div class="teilen">
       <b>Kennst du jemanden, dem es genauso geht?</b>
-      <p>Schick ihr die Typ-Analyse. 3 Minuten, kostenlos, mit sofortigem Ergebnis.</p>
+      <p>Schick ihr den Typ-Test. 3 Minuten, kostenlos. Deine eigenen Antworten werden dabei nicht mitgeschickt.</p>
       <div class="tknopf">
         <a id="teilenWa" class="twa" href="https://wa.me/?text=Hab%20gerade%20diese%20Typ-Analyse%20gemacht%20%E2%80%93%20sehr%20spannend%2C%20mach%20sie%20auch%20mal%3A%20https%3A%2F%2Fhischamelsobhi.de%2Ftyp-test%3Futm_source%3Dteilen" target="_blank" rel="noopener">Per WhatsApp teilen</a>
         <button type="button" id="teilenKopie" class="tkopie">Link kopieren</button>
@@ -285,164 +330,203 @@
     <a href="https://hischamelsobhi.de/datenschutz" target="_blank" rel="noopener">Datenschutz</a>
   </div>
   <div style="margin-top:12px"><b style="color:#fff">Zentrum für Gesundheit</b> · Hischam El-Sobhi · Facharzt für Allgemein- und Ernährungsmedizin</div>
-  <div class="hint">Die Typ-Analyse ist eine erste Orientierung und keine Diagnose. Sie ersetzt keine ärztliche Untersuchung. Keine Heilversprechen.</div>
+  <div class="hint">Der Typ-Test ist eine erste Orientierung und keine Diagnose. Er ersetzt keine ärztliche Untersuchung. Keine Heilversprechen.</div>
 </div>
 
-<div class="leiste" id="leiste"><a class="gcta" href="#gespraech" data-gespraech><span>📅 Vertiefungsgespräch wählen <span class="pf">→</span></span><small>Kostenlos · rund 45 Min. per Zoom</small></a></div>
+<div class="leiste" id="leiste"><a class="gcta" href="#gespraech" data-gespraech><span>📅 Ergebnis-Gespräch buchen <span class="pf">→</span></span><small>45 Min. · kostenlos · mit Ramy</small></a></div>
 
 <script>
 (function(){
-  /* --- EINSTELLUNGEN --- */
-  /* Video: Hischam erklärt die drei Muster (Studio-Video „Typen-Erklärung“, bis „…wenn man genauer hinschaut“,
-     ohne den alten Schluss „Mein Team ruft dich an“). Für alle gleich. */
-  var V6_MEDIA = window.V6_MEDIA || 'https://hischamelsobhi123-netizen.github.io/relounge-landing/typ-test/v6/media/';
-  var DANKE_VIDEO = 'https://hischamelsobhi123-netizen.github.io/kompaktkurs/v7/media/teil2.mp4';   /* 27.11.: Hischams 12-Minuten-Video (Arzt-Video ohne Erstgesprächs-Schluss) */
-  var POSTER = 'https://hischamelsobhi123-netizen.github.io/kompaktkurs/v7/media/teil2.jpg';
-  var VLAENGE = '12 Min';
-  /* Gesprächslänge, wie sie auf der Seite steht. Muss zum Kalender passen. */
-  var MIN = window.V6_GESPRAECH_MIN || 15;   /* Ramy 21.11.: 15 Minuten, Kalender „Ergebnis-Gespräch · Typ-Test“ ebenso */
-  /* Steht „Kurs kommt auch per Mail“ auf der Seite? Erst true, wenn der GHL-Ablauf die Mail wirklich schickt. */
-  var GESCHENK_MAIL = false;   /* 27.11.: Geschenk-Mail hängt am alten 15-Min-Kalender */   /* 21.11.: Mail „T1b – Geschenk Kompaktkurs“ im Workflow „Typ-Test: Termin gebucht“ */
-  var KURS_URL = window.V6_KURS_URL || 'https://hischamelsobhi.de/kompaktkurs-v7k3';
-  var KAL_ID = window.V6_KAL_ID || 'DSTt8vIzLbpJ3oJgKtix';   /* 27.11.: „Typ-Test · Vertiefung · 45 Min (Zoom)“ */
+  /* ---------------- EINSTELLUNGEN (Seite 2) ----------------
+     Alles, was noch von Ramy/Hischam kommt, steht hier und ist bis dahin aus. */
+  var V6_MEDIA   = window.V6_MEDIA || 'https://hischamelsobhi123-netizen.github.io/relounge-landing/typ-test/v6/media/';
+  var S2_MEDIA   = V6_MEDIA + 's2/';               /* Videos aus Drive „SEITE 2 VIDEOS (Website)/WEB-DATEIEN“ (29.11.), Ton angehoben */
+  var RAMY_FOTO  = window.S2_RAMY_FOTO || S2_MEDIA + 'ramy-portrait.jpg';   /* Übergang: Standbild aus Ramys Video, bis ein echtes Porträt kommt */
+  var RAMY_CLIP  = window.S2_RAMY_CLIP || S2_MEDIA + 'ramy-vorstellung.mp4'; /* Ramy + Hischam, 1:00 */
+  var TELEFON    = !!window.S2_TELEFON;           /* Telefon zusätzlich zu Zoom? Aus = nur Zoom. An = Texte + Videos „zoom-oder-telefon“. */
+  var HISCHAM_SATZ = window.S2_HISCHAM_SATZ !== false;   /* Hischam 29.11.: „bitte einschalten, er stimmt“ */
+  var VTEIL      = TELEFON ? '-zoom-oder-telefon' : '-zoom';
+  var WA_NUMMER  = String(window.S2_WA_NUMMER || '').replace(/\D/g,'').replace(/^00/,'');   /* WhatsApp an Ramy, z. B. 4915112345678. Leer = Knopf aus. */
+  var KAL_ID     = window.S2_KAL_ID || 'DSTt8vIzLbpJ3oJgKtix';   /* „Typ-Test · Vertiefung · 45 Min (Zoom)“ (Ramy 28.11.: steht schon) */
+  var KURS_URL   = 'https://hischamelsobhi.de/kompaktkurs-v7k3';
+  var VIDEO_12   = 'https://hischamelsobhi123-netizen.github.io/kompaktkurs/v7/media/teil2.mp4';
+  var POSTER_12  = 'https://hischamelsobhi123-netizen.github.io/kompaktkurs/v7/media/teil2.jpg';
 
   var $ = function(id){ return document.getElementById(id); };
-  document.querySelectorAll('[data-min]').forEach(function(e){ e.textContent = MIN; });
-
-  var TEXTE = {
-    'A':     ['A · Alarm', 'Dein System steht unter Daueralarm. Der Kopf kommt nicht zur Ruhe, nachts wird es unruhig – und bei Stress hält dein Körper fest, egal wie diszipliniert du bist.'],
-    'B':     ['B · Bunker', 'Dein Körper hat gelernt zu sparen. Du isst wenig, aber er gibt nichts her – und nach jeder Diät hortet er noch mehr. Das ist kein Willensproblem, sondern ein Schutzprogramm.'],
-    'C':     ['C · Crash', 'Deine Reserven sind leer. Du wachst müde auf, die Kraft fehlt – und ein leerer Körper lässt nichts los.'],
-    'A+B':   ['A+B · Alarm im Bunker', 'Zwei Muster gleichzeitig: Der Kopf kommt nicht zur Ruhe – und der Körper spart. Hellwach in der Nacht und trotz wenig Essen bewegt sich nichts.'],
-    'A+C':   ['A+C · Alarm im Crash', 'Innerlich aufgedreht, außen längst leer. Du kannst schlecht abschalten – und hast trotzdem keine Kraft mehr.'],
-    'B+C':   ['B+C · Bunker im Crash', 'Dein Körper spart und die Reserven sind leer. „Ich nehme zu, obwohl ich kaum noch etwas habe“ – das ist kein Widerspruch.'],
-    'A+B+C': ['Alle drei Muster', 'Bei dir zeigen sich alle drei Muster gleichzeitig: Alarm, Bunker und Crash. Hier ist die richtige Reihenfolge besonders wichtig.'],
-    'OFFEN': ['Noch offen', 'Deine Antworten zeigen kein eindeutiges Muster. Das ist nicht ungewöhnlich – manchmal liegt der Grund dort, wo man von außen nicht hinschaut. Genau das klären wir im Gespräch.']
-  };
-  var m = null;
-  try{ m = new URLSearchParams(location.search).get('m') || localStorage.getItem('typ_muster'); }catch(e){}
-  if(m){ m = String(m).toUpperCase().replace(/[ -]/g,'+'); }
-
-  /* Kontakt merken (gleiche Domain wie der Kurs). c = GHL-Kontakt-ID aus Mail-Links, dazu Vorname/Mail/Telefon,
-     wenn GHL sie an die Danke-Adresse hängt. In Kurs-Links wandern nur c und Vorname. */
-  /* 27.11. (Ramys Test): nur echte Werte an den Kalender. Nicht ersetzte GHL-Platzhalter wie {{contact.email}} (auch verschlüsselt als %7B…) und ungültige Mail/Telefon standen sonst im Formular, und „Termin vereinbaren“ ging nicht. */
-  function echt(k, v){ v = String(v == null ? '' : v).trim(); if(!v || /[{}]|%7B|%7D|%25|^(null|undefined)$/i.test(v)) return ''; if(/^(e|email)$/.test(k) && !/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(v)) return ''; if(/^(t|phone)$/.test(k) && !/^\+?[\d\s\/().-]{6,}$/.test(v)) return ''; return v; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   var q = new URLSearchParams(location.search);
+
+  /* ---------------- Muster bestimmen (Liste 169, Abschnitt 4A) ----------------
+     Meiste Punkte gewinnt → bei Gleichstand mehr „Genau so“ → dann A vor C vor B.
+     „Offen“ nur, wenn alle drei Muster ≤ 2 Punkte. Zweites Muster „läuft mit“, wenn höchstens 2 Punkte dahinter. */
+  var NAME = {A:'A · Alarm', B:'B · Bunker', C:'C · Crash'};
+  var SATZ = {
+    A: 'Dein System steht unter Daueralarm. Der Kopf kommt nicht zur Ruhe, nachts wird es unruhig, und bei Stress hält dein Körper fest, egal wie diszipliniert du bist.',
+    B: 'Dein Körper hat gelernt zu sparen. Du isst wenig, aber er gibt nichts her, und nach jeder Diät hortet er noch mehr. Das ist kein Willensproblem, sondern ein Schutzprogramm.',
+    C: 'Deine Reserven sind leer. Du wachst müde auf, die Kraft fehlt, und ein leerer Körper lässt nichts los.',
+    OFFEN: 'Deine Antworten zeigen kein eindeutiges Muster. Das ist nicht ungewöhnlich: Manchmal liegt der Grund dort, wo man von außen nicht hinschaut. Genau das klärt ihr im Gespräch.'
+  };
+  var AUSSAGEN = {
+    a1:'Ich wache nachts oft auf – meist zwischen 1 und 3 Uhr – und der Kopf fängt an zu rattern.',
+    b1:'Ich esse eher wenig – und nehme trotzdem nicht ab.',
+    c1:'Morgens wache ich auf, als hätte ich gar nicht geschlafen.',
+    a2:'Abends brauche ich etwas Süßes oder Cremiges, um runterzukommen.',
+    b2:'Nach einer Diät kommt alles schnell zurück – oft sogar mehr.',
+    c2:'Für Sport oder einen neuen Plan fehlt mir schlicht die Kraft.',
+    a3:'Bei Stress wird mein Bauch dicker.',
+    b3:'Ich friere schnell und fühle mich nach dem Essen schwer oder aufgebläht.',
+    c3:'Kleinigkeiten überfordern mich schneller als früher.'
+  };
+  var RANG = {A:0, C:1, B:2};   /* Gleichstand-Regel A > C > B */
+  var MIT = {
+    'A>B':'Bei dir läuft auch Muster B · Bunker mit. Das heißt: Neben dem Alarm hat dein Körper gelernt zu sparen. Darum ist wichtig, womit man bei dir anfängt.',
+    'A>C':'Bei dir läuft auch Muster C · Crash mit. Das heißt: Neben dem Alarm fehlen dir oft die Reserven. Darum ist wichtig, womit man bei dir anfängt.',
+    'B>A':'Bei dir läuft auch Muster A · Alarm mit. Das heißt: Neben dem Sparen kommt dein Kopf oft nicht zur Ruhe. Darum ist wichtig, womit man bei dir anfängt.',
+    'B>C':'Bei dir läuft auch Muster C · Crash mit. Das heißt: Neben dem Sparen sind deine Reserven oft leer. Darum ist wichtig, womit man bei dir anfängt.',
+    'C>A':'Bei dir läuft auch Muster A · Alarm mit. Das heißt: Neben der Erschöpfung steht dein System oft unter Strom. Darum ist wichtig, womit man bei dir anfängt.',
+    'C>B':'Bei dir läuft auch Muster B · Bunker mit. Das heißt: Neben der Erschöpfung hat dein Körper gelernt zu sparen. Darum ist wichtig, womit man bei dir anfängt.',
+    'beide':'Bei dir laufen auch die beiden anderen Muster mit. Gerade dann ist die Reihenfolge entscheidend: womit man anfängt und was warten kann.',
+    'keins':'Bei dir führt dieses Muster klar. Das macht es leichter, den richtigen Anfang zu finden.'
+  };
+
+  function ausWerten(w){
+    var p = {A:0,B:0,C:0}, g = {A:0,B:0,C:0};
+    Object.keys(AUSSAGEN).forEach(function(k){ var v = +w[k] || 0, t = k.charAt(0).toUpperCase(); p[t] += v; if(v === 3) g[t]++; });
+    var r = ['A','B','C'].sort(function(x,y){ return (p[y]-p[x]) || (g[y]-g[x]) || (RANG[x]-RANG[y]); });
+    if(p[r[0]] <= 2) return {haupt:'OFFEN', neben:[], p:p};
+    var neben = r.slice(1).filter(function(t){ return p[r[0]] - p[t] <= 2; });
+    return {haupt:r[0], neben:neben, p:p};
+  }
+  /* Ohne Einzelwerte (anderes Gerät, Link aus einer Nachricht): aus dem alten Feld typ_muster ableiten.
+     Mischtyp „A+B“ → führend nach Regel A > C > B, das andere läuft mit. */
+  function ausMuster(m){
+    m = String(m || '').toUpperCase().replace(/[ -]/g,'+');
+    if(!m) return null;
+    if(m === 'OFFEN') return {haupt:'OFFEN', neben:[]};
+    var t = m.split('+').filter(function(x){ return /^[ABC]$/.test(x); });
+    if(!t.length) return null;
+    t.sort(function(x,y){ return RANG[x]-RANG[y]; });
+    return {haupt:t[0], neben:t.slice(1)};
+  }
+
+  var werte = null;
+  try{ werte = JSON.parse(localStorage.getItem('typ_werte') || 'null'); }catch(e){}
+  if(werte && typeof werte !== 'object') werte = null;
+  /* Ergebnispass (Liste 169): Kommt sie über einen Link aus einer Nachricht (pass=1) oder ohne eigene Antworten auf diesem Gerät,
+     zeigt die Seite dasselbe Muster, aber KEINE wörtlichen Zitate (falls der Link weitergeleitet wurde). */
+  var viaLink = q.get('pass') === '1';
+  var mUrl = q.get('m'), mLokal = null;
+  try{ mLokal = localStorage.getItem('typ_muster'); }catch(e){}
+  var erg = null;
+  if(q.get('hm') && /^(A|B|C|OFFEN)$/i.test(q.get('hm'))){
+    erg = {haupt:q.get('hm').toUpperCase(), neben:String(q.get('nm') || '').toUpperCase().split(/[^ABC]+/).filter(Boolean)};
+  } else if(werte && !viaLink && !mUrl){
+    erg = ausWerten(werte);
+  } else {
+    erg = ausMuster(mUrl || mLokal);
+    if(!erg && werte) erg = ausWerten(werte);
+  }
+  var zitateErlaubt = !!(werte && !viaLink && !q.get('c'));
+
+  /* Kontakt merken (wie Seite 1) */
+  function echt(k, v){ v = String(v == null ? '' : v).trim(); if(!v || /[{}]|%7B|%7D|%25|^(null|undefined)$/i.test(v)) return ''; if(/^(e|email)$/.test(k) && !/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(v)) return ''; if(/^(t|phone)$/.test(k) && !/^\+?[\d\s\/().-]{6,}$/.test(v)) return ''; return v; }
   var kontakt = {};
   try{ kontakt = JSON.parse(localStorage.getItem('kurs_kontakt') || '{}') || {}; }catch(e){}
   ['c','n','e','t'].forEach(function(k){ if(k in kontakt && !echt(k, kontakt[k])) delete kontakt[k]; });
-  [['c','c'],['contact_id','c'],['first_name','n'],['n','n'],['email','e'],['phone','t']].forEach(function(p){
-    var v = echt(p[1], q.get(p[0])); if(v) kontakt[p[1]] = v;
-  });
-  if(m) kontakt.m = m;
+  [['c','c'],['contact_id','c'],['first_name','n'],['n','n'],['email','e'],['phone','t']].forEach(function(p){ var v = echt(p[1], q.get(p[0])); if(v) kontakt[p[1]] = v; });
+  var mAlt = (mUrl || mLokal || '').toUpperCase().replace(/[ -]/g,'+');
+  if(mAlt) kontakt.m = mAlt;
   function kontaktSpeichern(){ try{ localStorage.setItem('kurs_kontakt', JSON.stringify(kontakt)); }catch(e){} }
   kontaktSpeichern();
-  var mm = m && TEXTE[m] ? m.replace(/\+/g,'-') : '';
-  /* Fassung der Kurs-Startseite (17.11.: V/T), nur wer über kurs-start kam */
-  var kv = '', kvVideo = '';
-  try{ if(localStorage.getItem('typ_eingang') === 'kurs') kv = localStorage.getItem('kurs_variante') || ''; }catch(e){}
-  if(/^[VT]$/.test(q.get('kv') || '')) kv = q.get('kv');
-  if(!/^[VT]$/.test(kv)) kv = '';
-  try{ if(kv) kvVideo = localStorage.getItem('kurs_video') || '0'; }catch(e){}
+  var mm = mAlt ? mAlt.replace(/\+/g,'-') : '';
 
-  function kursLink(gebucht){
-    var p = new URLSearchParams({p:'0', q: gebucht ? 'danke_termin' : 'danke'});
-    if(gebucht) p.set('g', '1');
-    if(mm) p.set('m', mm);
-    if(kv) p.set('kv', kv);
-    if(kontakt.c) p.set('c', kontakt.c);
-    if(kontakt.n) p.set('n', kontakt.n);
-    return KURS_URL + '?' + p.toString();
-  }
-
-  /* Meldung an GHL (Kurs-Webhook, Formular-Format im Inhalt) */
-  function melde(ereignis){
+  /* Meldung an GHL (gleicher Kurs-Webhook wie Seite 1 → Schlagwort kurs_ev_<ereignis>) */
+  function melde(ereignis, extra){
     var W = window.KURS_WEBHOOK || 'https://services.leadconnectorhq.com/hooks/rSmjF755vmdOhFQVTAVz/webhook-trigger/e8a534c2-d61a-4ab2-b1e2-d5a50d51f669';
-    if(!W || window.TYP_TESTMODUS) return;
+    if(!W || window.TYP_TESTMODUS){ try{ console.log('[Seite 2 · Testmodus] Meldung', ereignis, extra || ''); }catch(e){} return; }
     if(!(kontakt.c || kontakt.e || kontakt.t)) return;
     var daten = new URLSearchParams({ereignis: ereignis, kontakt: kontakt.c || '', email: kontakt.e || '', telefon: kontakt.t || '', vorname: kontakt.n || '', muster: mm, quelle: 'danke',
-      kurs_variante: kv, kurs_video: kvVideo, kurs_schlagwort: kv ? 'kurs-fassung-' + (kv === 'V' ? 'video' : 'test') : ''});
+      seite_variante: '2', typ_hauptmuster: erg ? erg.haupt : '', typ_nebenmuster: erg ? erg.neben.join('+') : ''});
     try{ if(!(navigator.sendBeacon && navigator.sendBeacon(W, daten))) fetch(W, {method:'POST', body: daten, keepalive: true, mode:'no-cors'}); }catch(e){}
   }
   melde('danke_gesehen');
-  /* A/B-Test 26.11.: welche Fassung der Ergebnisseite (a = diese, b = danke-b.html) */
-  var DANKE_FASSUNG = 'b';
-  melde('danke_variante_' + DANKE_FASSUNG);
-  /* Großer Knopf „Nummer einspeichern“ (Ramy 26.11.: das Allerwichtigste) – Klick wird an GHL gemeldet */
-  (function(){
-    var k = $('nrSpeichern'); if(!k) return;
-    k.addEventListener('click', function(){
-      melde('danke_nummer_speichern');
-      try{ localStorage.setItem('nummer_gespeichert', new Date().toISOString()); }catch(e){}
-      try{ if(window.fbq) fbq('trackCustom', 'TypNummerSpeichern'); }catch(e){}
-      var ok = $('nrOk'); if(ok) ok.hidden = false;
-    });
-  })();
+  melde('danke_variante_b');
+  function px(n){ try{ if(window.fbq) fbq('trackCustom', n); }catch(e){} }
 
-  /* Anruf-Hinweis: gewünschte Zeit aus dem Test (typ_erreichbar) einbauen */
-  (function(){
-    var z = '', at = $('anrufText');
-    try{ z = localStorage.getItem('typ_erreichbar') || ''; }catch(e){}
-    var ZEIT = {morgens:'morgens', mittags:'mittags', nachmittags:'nachmittags', abends:'abends'};
-    if(!at) return;
-    if(z === 'whatsapp'){
-      at.innerHTML = 'Innerhalb von 24 Stunden meldet sich unser Team bei dir, wie gewünscht zuerst per WhatsApp. Wir schreiben von <b>05763 5350124</b>.';
-    } else if(ZEIT[z]){
-      at.innerHTML = 'Innerhalb von 24 Stunden meldet sich unser Team bei dir, am liebsten ' + ZEIT[z] + ', wie du es angegeben hast. Wir rufen von <b>05763 5350124</b> an.';
+  /* ---------------- Ergebnis anzeigen ---------------- */
+  if(erg){
+    var h = erg.haupt;
+    if(h === 'OFFEN'){
+      $('kopf').innerHTML = 'Dein Ergebnis: <span>Bei dir ist das Bild noch offen</span>';
+      $('resBu').textContent = '?';
+      $('resT').textContent = 'Noch offen';
+      $('resS').textContent = SATZ.OFFEN;
+    } else {
+      $('kopf').innerHTML = 'Dein Ergebnis: Bei dir führt <span>Muster ' + esc(NAME[h]) + '</span>';
+      $('resBu').textContent = h;
+      $('resT').textContent = 'Dein führendes Muster: ' + NAME[h];
+      $('resS').textContent = SATZ[h];
     }
-  })();
+    var bl = $('berichtLink'); if(bl && mm) bl.href = bl.href.split('?')[0] + '?m=' + encodeURIComponent(mm);
 
-  /* Ergebnis anzeigen */
-  if(TEXTE[m]){
-    var bl = $('berichtLink');
-    if(bl){ bl.href = bl.href.split('?')[0] + '?m=' + encodeURIComponent(mm); }
-    var bu = $('resBu');
-    bu.textContent = m==='OFFEN' ? '?' : (m==='A+B+C' ? 'ABC' : m);
-    if(bu.textContent.length>1) bu.style.fontSize = bu.textContent.length>2 ? '1.4rem' : '1.8rem';
-    $('resT').textContent = 'Dein Muster: '+TEXTE[m][0];
-    $('resS').textContent = TEXTE[m][1];
+    /* „Du hast gesagt“: die zwei Aussagen mit den höchsten Punkten (mind. „Ziemlich“), Hauptmuster zuerst */
+    if(zitateErlaubt){
+      var liste = Object.keys(AUSSAGEN).map(function(k){ return {k:k, v:+werte[k] || 0, t:k.charAt(0).toUpperCase()}; })
+        .filter(function(x){ return x.v >= 2; })
+        .sort(function(x,y){ return (y.v-x.v) || ((y.t===h)-(x.t===h)) || (x.k < y.k ? -1 : 1); }).slice(0, 2);
+      if(liste.length){
+        $('zitate').innerHTML = liste.map(function(x){ return '<div class="zitat">„' + esc(AUSSAGEN[x.k]) + '“<small>Deine Antwort: ' + (x.v === 3 ? 'Genau so' : 'Ziemlich') + '</small></div>'; }).join('');
+        $('gesagt').hidden = false;
+      }
+    }
+
+    /* Muster-Video (neu 29.11.: A/B/C je 2:13–2:24, offen 0:28) + eine Zeile zum mitlaufenden Muster */
+    var vdatei = h === 'OFFEN' ? 'offenes-ergebnis' : 'muster-' + h.toLowerCase() + VTEIL;
+    var vlaenge = h === 'OFFEN' ? '0:28 Min' : {A:'2:21 Min', B:'2:20 Min', C:'2:13 Min'}[h];
+    if(TELEFON && h !== 'OFFEN') vlaenge = {A:'2:24 Min', B:'2:23 Min', C:'2:16 Min'}[h];
+    $('vmTitel').textContent = h === 'OFFEN' ? 'Hischam erklärt dir, was ein offenes Ergebnis heißt' : 'Hischam erklärt dir dein Muster ' + NAME[h];
+    videoFassade($('vmbox'), S2_MEDIA + vdatei + '.mp4', S2_MEDIA + vdatei + '.jpg', h === 'OFFEN' ? '▶ Hischam erklärt dein Ergebnis' : '▶ Hischam erklärt dein Muster', vlaenge, 'vmuster');
+    $('musterVideo').hidden = false;
+    if(h !== 'OFFEN'){
+      var mt = erg.neben.length >= 2 ? MIT.beide : (erg.neben.length === 1 ? MIT[h + '>' + erg.neben[0]] : MIT.keins);
+      if(mt){ $('mit').innerHTML = esc(mt).replace(/(Muster [ABC] · \w+)/, '<b>$1</b>'); $('mit').hidden = false; }
+    }
   } else {
-    /* Kein Muster auf diesem Gerät (anderes Gerät/Browser, Seite später geöffnet): nie „gespeichert“ ohne Ergebnis zeigen (Ramy 24.11.) */
+    /* Kein Ergebnis auf diesem Gerät und keins im Link: nie Erfolg ohne Inhalt zeigen (Regel 24.11.) */
+    $('kopf').innerHTML = 'Geschafft: <span>dein Ergebnis kommt per Mail</span>';
     $('resBu').textContent = '✉';
-    var h1 = document.querySelector('h1 span'); if(h1) h1.textContent = 'dein Ergebnis kommt per Mail';
     $('resT').textContent = 'Dein Ergebnis ist unterwegs';
-    $('resS').textContent = 'Wir haben es dir gerade per E-Mail und WhatsApp geschickt. Nichts in der Mail? Schau bitte auch im Ordner „Werbung“ oder „Spam“. Unser Team geht es beim Anruf gern mit dir durch.';
+    $('resS').textContent = 'Wir haben es dir gerade per E-Mail und WhatsApp geschickt. Nichts in der Mail? Schau bitte auch im Ordner „Werbung“ oder „Spam“.';
   }
 
-  /* Kurs ohne Termin: eigene Karte direkt unter dem Kalender (seit 26.11., vorher kleiner Link ganz unten).
-     Wer über eine Kurs-Anzeige kam, erwartet den Kurs: dann „Weiter mit deinem Kurs“. */
-  var eingang = '';
-  try{ eingang = localStorage.getItem('typ_eingang') || ''; }catch(e){}
-  var ko = $('kursOhne');
-  if(ko) ko.href = kursLink(false);
-  if(false && (eingang === 'kurs' || q.get('q') === 'kurs')){
-    $('kkKopf').textContent = 'Dein Kurs wartet';
-    $('kkTitel').textContent = 'Weiter mit deinem Kompaktkurs';
-    $('kkKnopf').textContent = '▶ Weiter mit meinem Kurs →';
+  /* ---------------- Gesprächskasten ---------------- */
+  if(TELEFON) $('kanal').textContent = 'per Zoom oder Telefon';
+  if(HISCHAM_SATZ) $('hischamSatz').hidden = false;
+  if(RAMY_FOTO){ $('rbild').innerHTML = '<img src="' + esc(RAMY_FOTO) + '" alt="Ramy" width="96" height="96">'; }
+  /* Ramys Vorstellung (mit Hischam) steht sichtbar im Kasten; am Ende geht es direkt zum Kalender */
+  var ramyClipZeigen = !!RAMY_CLIP;
+  if(WA_NUMMER.length >= 10){
+    var wa = $('waRamy');
+    var wtext = 'Hallo Ramy, ich habe gerade den Typ-Test gemacht' + (erg && erg.haupt !== 'OFFEN' ? ' (Muster ' + erg.haupt + ')' : '') + ' und möchte mein Ergebnis-Gespräch vereinbaren. Am besten passt mir: ';
+    wa.href = 'https://wa.me/' + WA_NUMMER + '?text=' + encodeURIComponent(wtext);   /* nur Muster-Buchstabe, keine Antworten */
+    wa.hidden = false;
+    wa.addEventListener('click', function(){ melde('danke_wa_ramy'); px('TypWhatsAppRamy'); });
+    $('kalAlt').textContent = 'Kein passender Termin? Schreib Ramy kurz per WhatsApp, ihr findet eine Zeit.';
+  } else {
+    $('kalAlt').textContent = 'Kein passender Termin? Schreib Ramy kurz: Antworte einfach auf unsere WhatsApp oder Mail, ihr findet eine Zeit.';
   }
-  if(ko) ko.addEventListener('click', function(){ try{ localStorage.setItem('typ_weg', 'kurs'); }catch(e){} melde('danke_weg_kurs'); });
+  (function(){ var k = $('nrSpeichern'); if(!k) return; k.addEventListener('click', function(){ melde('danke_nummer_speichern'); px('TypNummerSpeichern'); $('nrOk').hidden = false; }); })();
 
-  /* 27.11. (Ramy): kein Selbstbuchen mehr. Knöpfe oben und unten führen in den Kurs,
-     der ruhige Link darunter zum Vertiefungsgespräch (45 Min, Zoom) für die, die schon Begleitung wollen. */
-  (function(){ var c = $('ctaOben'); if(c) c.addEventListener('click', function(){ melde('danke_cta_video'); }); })();
-
+  /* Kurzkurs */
   (function(){
-    var v = $('vtiefLink'); if(!v) return;
-    var p = new URLSearchParams();
-    ['first_name','last_name','email','phone'].forEach(function(x){ var v = echt(x, q.get(x)); if(v) p.set(x, v); });
-    if(!p.get('first_name') && kontakt.n) p.set('first_name', kontakt.n);
-    if(!p.get('email') && kontakt.e) p.set('email', kontakt.e);
-    if(!p.get('phone') && kontakt.t) p.set('phone', kontakt.t);
-    if(mm) p.set('m', mm);
-    if(kontakt.c) p.set('c', kontakt.c);
-    p.set('von', 'ergebnis');
-    v.href = 'https://hischamelsobhi.de/typ-test-termin' + (p.toString() ? '?' + p : '');
-    v.addEventListener('click', function(){ try{ localStorage.setItem('typ_weg', 'vertiefung'); }catch(e){} melde('danke_weg_vertiefung');
-      try{ if(window.fbq) fbq('trackCustom', 'TypVertiefungKlick'); }catch(e){} });
+    var p = new URLSearchParams({p:'0', q:'danke2'});
+    if(mm) p.set('m', mm); if(kontakt.c) p.set('c', kontakt.c); if(kontakt.n) p.set('n', kontakt.n);
+    var a = $('kursLink'); a.href = KURS_URL + '?' + p.toString();
+    a.addEventListener('click', function(){ melde('danke_weg_kurs'); });
   })();
 
-  /* ---------- Kalender (seit 27.11. nicht mehr auf der Seite, Code bleibt für ein Zurück) ---------- */
-  var kalOffen = false;
+  /* ---------------- Kalender (45 Min., Vertiefungskalender) ---------------- */
+  var kalOffen = false, gebucht = false;
   function kalenderLaden(){
     if(kalOffen) return; kalOffen = true;
     var p = new URLSearchParams();
@@ -450,7 +534,6 @@
     if(!p.get('first_name') && kontakt.n) p.set('first_name', kontakt.n);
     if(!p.get('email') && kontakt.e) p.set('email', kontakt.e);
     if(!p.get('phone') && kontakt.t) p.set('phone', kontakt.t);
-    /* redirect=false: Nach der Buchung bleibt die Bestätigung im Kalender stehen, die Seite zeigt darüber das Geschenk */
     p.set('redirect', 'false');
     var f = $('kalFrame');
     f.id = KAL_ID + '_' + Date.now();
@@ -458,157 +541,111 @@
     var weg = function(){ var l = $('kalLaden'); if(l) l.remove(); };
     f.addEventListener('load', function(){ setTimeout(weg, 400); });
     setTimeout(weg, 9000);
-    if(!document.querySelector('script[src*="form_embed.js"]')){
-      var s = document.createElement('script'); s.src = 'https://link.msgsndr.com/js/form_embed.js'; document.body.appendChild(s);
-    }
+    if(!document.querySelector('script[src*="form_embed.js"]')){ var s = document.createElement('script'); s.src = 'https://link.msgsndr.com/js/form_embed.js'; document.body.appendChild(s); }
   }
-  /* Zum Kalender springen (27.11., Ramy: am Handy nach dem Video und über die Leiste direkt zum Kalender).
-     Weiches Scrollen klappt in der GHL-Seite am Handy nicht immer: danach prüfen und notfalls hart springen. */
   function zumKalender(verz){
     if(gebucht) return;
     kalenderLaden();
     setTimeout(function(){
       var el = $('kalKopf'); if(!el) return;
       try{ el.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){ el.scrollIntoView(true); }
-      setTimeout(function(){
-        var t = el.getBoundingClientRect().top;
-        if(t > window.innerHeight * 0.5 || t < -40){ el.scrollIntoView(true); }
-      }, 900);
+      setTimeout(function(){ var t = el.getBoundingClientRect().top; if(t > window.innerHeight * 0.5 || t < -40) el.scrollIntoView(true); }, 900);
       var g = $('gbox'); if(g){ g.classList.remove('hell'); void g.offsetWidth; g.classList.add('hell'); }
     }, verz || 0);
   }
   document.querySelectorAll('[data-gespraech]').forEach(function(a){
-    a.addEventListener('click', function(ev){
-      ev.preventDefault();
-      kalenderLaden();
-      try{ localStorage.setItem('typ_weg', 'termin'); }catch(e){}
-      melde('danke_weg_termin');
-      try{ if(window.fbq) fbq('trackCustom', 'TypGespraechKlick'); }catch(e){}
-      zumKalender();
-    });
+    a.addEventListener('click', function(ev){ ev.preventDefault(); melde('danke_weg_termin'); px('TypGespraechKlick'); zumKalender(); });
   });
-
-  /* ---------- Nach der Buchung: Bestätigung (27.11.: kein Kurs-Geschenk mehr, Ramy) ----------
-     Der GHL-Kalender meldet die Buchung an die Seite: ["msgsndr-booking-complete", {calendarId}].
-     Kurz davor schickt er ["set-sticky-contacts", …, JSON mit Kontakt] – daraus nehmen wir Kontakt-ID und Vorname, wenn vorhanden. */
-  var gebucht = false;
-  function geschenkZeigen(frisch){
+  function gebuchtZeigen(frisch){
     if(gebucht) return; gebucht = true;
-    $('ctaOben').hidden = true;
     $('leiste').classList.remove('an'); document.body.classList.remove('mitLeiste');
-    $('gNoch').hidden = true;
-    $('gKopf').hidden = true; $('kalAlt').hidden = true;
-    $('kalKopf').innerHTML = '✓ Dein Vertiefungsgespräch ist eingetragen<span>Die Bestätigung mit dem Zoom-Link bekommst du per E-Mail.</span>';
-    if(frisch){
-      /* Der Kalender ändert nach der Buchung seine Höhe, das bricht weiches Scrollen ab: darum zweimal direkt springen */
-      [500, 1400].forEach(function(t){ setTimeout(function(){ $('kalKopf').scrollIntoView({block:'start'}); }, t); });
-    } else {
-      /* Später wiederkommen: Gespräch steht schon, also kein Kalender mehr, nur der Hinweis */
-      var kb = document.querySelector('#kal .kal-box'); if(kb) kb.hidden = true;
-    }
+    $('gKopf').hidden = true; $('kalAlt').hidden = true; $('waRamy').hidden = true;
+    $('kalKopf').innerHTML = '✓ Dein Ergebnis-Gespräch mit Ramy ist eingetragen<span>Den ' + (TELEFON ? 'Termin' : 'Zoom-Link') + ' bekommst du per E-Mail und WhatsApp. Antworte auf die WhatsApp bitte kurz mit „Ja“.</span>';
+    /* Hischams 20-Sekunden-Video „Rangehen“ (29.11.) direkt unter der Bestätigung */
+    var rg = document.createElement('div'); rg.className = 'rgeh'; rg.innerHTML = '<div class="vwrap"><div class="ar"></div></div>';
+    $('kalKopf').parentNode.insertBefore(rg, $('kalKopf').nextSibling);
+    videoFassade(rg.querySelector('.ar'), S2_MEDIA + 'danke-rangehen.mp4', S2_MEDIA + 'danke-rangehen.jpg', '▶ Hischam: so geht es jetzt weiter', '0:21 Min', 'vrangehen');
+    if(frisch){ [500, 1400].forEach(function(t){ setTimeout(function(){ $('kalKopf').scrollIntoView({block:'start'}); }, t); }); }
+    else { var kb = document.querySelector('#kal .kal-box'); if(kb) kb.hidden = true; }
   }
   window.addEventListener('message', function(e){
     var d = e.data;
     if(!d || !Array.isArray(d) || !/leadconnector|msgsndr|gohighlevel/.test(String(e.origin))) return;
     if(d[0] === 'set-sticky-contacts' && typeof d[2] === 'string'){
-      try{
-        var j = JSON.parse(d[2]), id = j.contactId || j.contact_id || j.id || '';
+      try{ var j = JSON.parse(d[2]), id = j.contactId || j.contact_id || j.id || '';
         if(/^[A-Za-z0-9]{15,30}$/.test(id) && !kontakt.c) kontakt.c = id;
         if(echt('n', j.first_name) && !kontakt.n) kontakt.n = j.first_name;
         if(echt('e', j.email) && !kontakt.e) kontakt.e = j.email;
         if(echt('t', j.phone) && !kontakt.t) kontakt.t = j.phone;
-        kontaktSpeichern();
-      }catch(err){}
+        kontaktSpeichern(); }catch(err){}
     }
     if(d[0] === 'msgsndr-booking-complete' && (!d[1] || !d[1].calendarId || d[1].calendarId === KAL_ID)){
-      try{ var jetzt = new Date().toISOString(); localStorage.setItem('vertiefung_gebucht', jetzt); localStorage.setItem('termin_gebucht', jetzt); }catch(err){}   /* termin_gebucht weiter setzen, falls andere Seiten (Kurs) ihn lesen */
-      melde('danke_termin_gebucht');
-      try{ if(window.fbq) fbq('trackCustom', 'TypTerminGebucht'); }catch(err){}
-      geschenkZeigen(true);
+      try{ var jetzt = new Date().toISOString(); localStorage.setItem('vertiefung_gebucht', jetzt); localStorage.setItem('termin_gebucht', jetzt); }catch(err){}
+      melde('danke_termin_gebucht'); px('TypTerminGebucht');
+      gebuchtZeigen(true);
     }
   });
-  /* Schon gebucht (in den letzten 60 Tagen auf diesem Gerät)? Dann gleich das Geschenk statt des Kalenders. */
   var vorher = '';
-  /* 27.11.: eigener Merker nur für das Vertiefungsgespräch. Der alte Merker „termin_gebucht“ stammt aus dem
-     15-Min-Kalender und darf den Vertiefungs-Kalender nicht mehr verstecken. Im Testmodus (?test=1) immer den Kalender zeigen. */
   try{ if(!window.TYP_TESTMODUS) vorher = localStorage.getItem('vertiefung_gebucht') || ''; }catch(e){}
-  if(vorher && (Date.now() - new Date(vorher).getTime()) < 60*864e5) geschenkZeigen(false);
+  if(vorher && (Date.now() - new Date(vorher).getTime()) < 60*864e5) gebuchtZeigen(false);
   else if('IntersectionObserver' in window){
-    var kio = new IntersectionObserver(function(es){ if(es.some(function(x){ return x.isIntersecting; })){ kalenderLaden(); kio.disconnect(); } }, {rootMargin: '500px 0px'});
+    var kio = new IntersectionObserver(function(es){ if(es.some(function(x){ return x.isIntersecting; })){ kalenderLaden(); kio.disconnect(); } }, {rootMargin:'600px 0px'});
     kio.observe($('gespraech'));
   } else kalenderLaden();
 
-  /* Leiste unten (Handy, 27.11. Ramy): von Anfang an sichtbar, bis der Kalender selbst im Bild ist oder gebucht wurde.
-     Prüfung bei jedem Scrollen (auch wenn GHL den body statt des Fensters scrollen lässt: capture auf document). */
+  /* Fester Knopf unten am Handy, bis der Kalender im Bild ist oder gebucht wurde */
   function leisteCheck(){
     var k = $('kal'); if(!k) return;
     var r = k.getBoundingClientRect(), vh = window.innerHeight || document.documentElement.clientHeight;
-    var kalSicht = r.top < vh * 0.8 && r.bottom > 120;
-    var an = !gebucht && !kalSicht && window.innerWidth < 761;
+    var an = !gebucht && !(r.top < vh * 0.8 && r.bottom > 120) && window.innerWidth < 761;
     $('leiste').classList.toggle('an', an); document.body.classList.toggle('mitLeiste', an);
   }
   var lWarte = false;
-  var lPlan = function(){ if(lWarte) return; lWarte = true; requestAnimationFrame(function(){ lWarte = false; leisteCheck(); }); };
-  document.addEventListener('scroll', lPlan, {capture:true, passive:true});
-  window.addEventListener('resize', lPlan); window.addEventListener('load', lPlan);
+  document.addEventListener('scroll', function(){ if(lWarte) return; lWarte = true; requestAnimationFrame(function(){ lWarte = false; leisteCheck(); }); }, {capture:true, passive:true});
+  window.addEventListener('resize', leisteCheck); window.addEventListener('load', leisteCheck);
   leisteCheck(); setTimeout(leisteCheck, 600); setTimeout(leisteCheck, 2000);
 
-  /* Teilen: Link kopieren */
+  /* Teilen: nur der Test-Link, nie eigene Antworten */
   var tk = $('teilenKopie');
-  if(tk){ tk.addEventListener('click', function(){
+  if(tk) tk.addEventListener('click', function(){
     var url = 'https://hischamelsobhi.de/typ-test?utm_source=teilen';
     var ok = function(){ tk.textContent = 'Kopiert ✓'; };
-    if(navigator.clipboard){ navigator.clipboard.writeText(url).then(ok, function(){ prompt('Link kopieren:', url); }); }
-    else { prompt('Link kopieren:', url); }
-  }); }
-
-  /* Video: erst auf Klick laden */
-  var box = $('vbox');
-  var f = document.createElement('div');
-  f.className = 'vfacade';
-  f.style.backgroundImage = 'url('+POSTER+')';
-  f.innerHTML = '<div class="vlab">▶ Hischam erklärt dein Ergebnis</div><div class="play" aria-label="Video abspielen"></div>' + (VLAENGE ? '<div class="vlen">'+VLAENGE+'</div>' : '');
-  box.appendChild(f);
-  f.addEventListener('click', function(){
-    var load = document.createElement('div'); load.className='vload'; load.textContent='Video wird geladen …';
-    box.appendChild(load);
-    var v = document.createElement('video');
-    v.src = DANKE_VIDEO; v.controls = true; v.autoplay = true; v.playsInline = true;
-    v.setAttribute('playsinline',''); v.setAttribute('preload','auto');
-    v.oncanplay = function(){ setTimeout(function(){ load.remove(); },200); };
-    v.onerror = function(){ load.textContent='Das Video lädt gerade nicht. Lade die Seite bitte neu.'; };
-    /* Messung (27.11., Ramy: sehen, wie viele das Video ganz oder halb schauen): einmal je Seitenaufruf */
-    var gemessen = {};
-    function vmess(x){
-      if(gemessen[x]) return; gemessen[x] = 1;
-      melde('danke_vsl_' + x);
-      try{ if(window.fbq) fbq('trackCustom', 'TypVideo' + x); }catch(e){}
-      if(x >= 50) window.LEISTE_FREI = true;
-      if(x >= 75) kalenderLaden();
-    }
-    v.addEventListener('timeupdate', function(){
-      if(!v.duration) return;
-      var p = v.currentTime / v.duration * 100;
-      [10, 25, 50, 75, 90].forEach(function(x){ if(p >= x) vmess(x); });
-    });
-    /* Am Videoende und beim Verlassen des Vollbilds (Handy) geht es direkt zum Kalender (Ramy 27.11.) */
-    v.addEventListener('ended', function(){
-      vmess(100);
-      try{ if(v.webkitDisplayingFullscreen && v.webkitExitFullscreen) v.webkitExitFullscreen(); }catch(e){}
-      try{ if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); }catch(e){}
-      zumKalender(350);
-    });
-    v.addEventListener('webkitendfullscreen', function(){ zumKalender(400); });   /* iPhone: Vollbild-Player geschlossen */
-    var vollAus = function(){ if(!(document.fullscreenElement || document.webkitFullscreenElement)) zumKalender(300); };
-    var warVoll = function(){ if((document.fullscreenElement || document.webkitFullscreenElement) === v){
-      document.addEventListener('fullscreenchange', vollAus, {once:true}); document.addEventListener('webkitfullscreenchange', vollAus, {once:true}); } };
-    document.addEventListener('fullscreenchange', warVoll); document.addEventListener('webkitfullscreenchange', warVoll);
-    box.appendChild(v);
-    var p = v.play(); if(p&&p.catch){p.catch(function(){});}
-    f.remove();
-    melde('danke_video_start');
-    try{ if(window.fbq) fbq('trackCustom', 'TypVideoStart'); }catch(e){}
+    if(navigator.clipboard) navigator.clipboard.writeText(url).then(ok, function(){ prompt('Link kopieren:', url); }); else prompt('Link kopieren:', url);
   });
+
+  /* ---------------- Videos: erst auf Klick laden, Messung 25/50/75/100 % ---------------- */
+  function videoFassade(box, src, poster, label, laenge, name){
+    var f = document.createElement('div');
+    f.className = 'vfacade';
+    f.style.backgroundImage = 'url(' + poster + ')';
+    f.innerHTML = '<div class="vlab">' + esc(label) + '</div><div class="play" aria-label="Video abspielen"></div>' + (laenge ? '<div class="vlen">' + esc(laenge) + '</div>' : '');
+    box.appendChild(f);
+    f.addEventListener('click', function(){
+      var load = document.createElement('div'); load.className = 'vload'; load.textContent = 'Video wird geladen …'; box.appendChild(load);
+      var v = document.createElement('video');
+      v.src = src; v.controls = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline',''); v.setAttribute('preload','auto');
+      v.oncanplay = function(){ setTimeout(function(){ load.remove(); }, 200); };
+      v.onerror = function(){ load.textContent = 'Das Video lädt gerade nicht. Lade die Seite bitte neu.'; };
+      var gemessen = {};
+      function mess(x){ if(gemessen[x]) return; gemessen[x] = 1; melde('danke_' + name + '_' + x); px('Typ' + (name === 'vmuster' ? 'MusterVideo' : 'Video') + x); if(name === 'vsl' && x >= 75) kalenderLaden(); }
+      v.addEventListener('timeupdate', function(){ if(!v.duration) return; var p = v.currentTime / v.duration * 100; [25, 50, 75].forEach(function(x){ if(p >= x) mess(x); }); });
+      v.addEventListener('ended', function(){
+        mess(100);
+        try{ if(v.webkitDisplayingFullscreen && v.webkitExitFullscreen) v.webkitExitFullscreen(); }catch(e){}
+        try{ if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); }catch(e){}
+        zumKalender(350);   /* nach jedem Video direkt zum Gespräch */
+      });
+      v.addEventListener('webkitendfullscreen', function(){ zumKalender(400); });
+      box.appendChild(v);
+      var p = v.play(); if(p && p.catch) p.catch(function(){});
+      f.remove();
+      melde('danke_' + name + '_start'); px('Typ' + (name === 'vmuster' ? 'MusterVideo' : 'Video') + 'Start');
+    });
+  }
+  videoFassade($('vbox'), VIDEO_12, POSTER_12, '▶ Hischam erklärt die drei Muster', '12 Min', 'vsl');
+  if(ramyClipZeigen){ $('rclip').hidden = false; videoFassade($('rbox'), RAMY_CLIP, S2_MEDIA + 'ramy-vorstellung.jpg', '▶ Ramy stellt sich vor', '1:00 Min', 'vramy'); }
+
+  if(window.TYP_TESTMODUS){ var pb = document.createElement('div'); pb.className = 'probe'; pb.textContent = 'Testmodus · Seite 2 · ' + (erg ? erg.haupt + (erg.neben.length ? ' (läuft mit: ' + erg.neben.join('+') + ')' : '') : 'kein Muster') + (zitateErlaubt ? ' · Zitate an' : ' · Zitate aus'); document.body.appendChild(pb); }
 })();
 </script>
 

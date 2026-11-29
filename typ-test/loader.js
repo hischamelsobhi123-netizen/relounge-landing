@@ -22,10 +22,30 @@
      Wer danach den normalen Test macht, ist wieder Weg 1. Die Seiten melden danke_variante_a/_b an GHL. */
   var TEST_2 = /\/typ-test-2(\/|$)/.test(location.pathname);
   try { localStorage.removeItem('danke_fassung'); } catch (e) {}  /* alte 50/50-Losung vergessen */
+
+  /* 50/50 auf derselben Adresse (Ramy 28.11.: „die erste Website mit 50/50 abspielen“, Liste 169).
+     SPLIT_5050 = false: alles wie bisher. true: Wer den Test auf /typ-test macht, bekommt einmal je Gerät
+     Seite 1 (v6/danke.html) oder Seite 2 (v6/danke-b.html), gleiche Adresse /typ-test-danke, keine Weiterleitung.
+     Die Seite steht in localStorage „seite_variante“ und am Ende der Test-Zusammenfassung („| Seite: 2“).
+     Links aus Nachrichten (Ergebnispass): &s={{contact.seite_variante}} zeigt dieselbe Seite auf jedem Gerät.
+     Vorschau ohne Verteilung: /typ-test-danke?seite=2&test=1 */
+  var SPLIT_5050 = false;
+  function zufall() { var a = new Uint8Array(1); try { crypto.getRandomValues(a); } catch (e) { a[0] = Math.floor(Math.random() * 256); } return (a[0] % 2) ? '2' : '1'; }
+  function sv(neu) { try { if (neu === undefined) return localStorage.getItem('seite_variante') || ''; if (neu) localStorage.setItem('seite_variante', neu); else localStorage.removeItem('seite_variante'); } catch (e) {} return ''; }
   if (V6 && seiteRoh === 'lp.html') {
     try { localStorage.setItem('typ_weg', TEST_2 ? '2' : '1'); } catch (e) {}
+    if (TEST_2) sv('2');
+    else if (SPLIT_5050) { if (!/^[12]$/.test(sv())) sv(zufall()); }
+    else sv(null);
   }
-  if (V6 && seiteRoh === 'danke.html') {
+  var SEITE_ZWANG = (location.search.match(/[?&](?:s|seite)=([12])(&|$)/) || [])[1] || '';
+  if (V6 && seiteRoh === 'danke.html' && (SEITE_ZWANG || SPLIT_5050) && !/\/typ-test-danke-2(\/|$)/.test(location.pathname)) {
+    var s5 = SEITE_ZWANG || sv();
+    if (!/^[12]$/.test(s5)) s5 = zufall();
+    if (SPLIT_5050 && !/[?&]seite=/.test(location.search)) sv(s5);   /* ?seite= ist nur Vorschau und wird nicht gemerkt */
+    url = base + (s5 === '2' ? 'v6/danke-b.html' : 'v6/danke.html');
+    window.DANKE_FASSUNG = s5 === '2' ? 'b' : 'a';
+  } else if (V6 && seiteRoh === 'danke.html') {
     if (/\/typ-test-danke-2(\/|$)/.test(location.pathname)) {
       url = base + 'v6/danke-b.html';
       window.DANKE_FASSUNG = 'b';

@@ -891,7 +891,14 @@
       + ' | Seit: '+(werte.seit||'-')
       + ' | Ziel: '+(werte.ziel||[]).join(', ')
       + ' | Wichtig: '+(werte.wichtig||'-')+'/10'
-      + ' | Einzelwerte: '+einzel;
+      + ' | Einzelwerte: '+einzel
+      + seiteText();
+  }
+  /* 28.11.: Welche Ergebnisseite diese Frau sieht (vom Loader verteilt, 50/50 je Gerät). Steht am Ende der
+     Zusammenfassung („| Seite: 2“), damit ein GHL-Ablauf daraus das Feld seite_variante füllen kann. Ohne Verteilung: leer. */
+  function seiteText(){
+    var s = ''; try{ s = localStorage.getItem('seite_variante') || ''; }catch(e){}
+    return /^[12]$/.test(s) ? ' | Seite: ' + s : '';
   }
 
   /* Herkunft aus der Adresse (utm_source=kw_typ, fb_ad, ig_bio …) */
@@ -928,6 +935,9 @@
     px('TypFormular');
     var m = auswerten();
     try{ localStorage.setItem('typ_muster', m); localStorage.setItem('typ_eingang', 'test'); }catch(e){}
+    /* 28.11. (Seite 2, Liste 169): Einzelantworten merken, damit Seite 2 das führende Muster nach der neuen Regel
+       bestimmen und „Du hast gesagt“ zeigen kann. Ändert an Seite 1 und am Formular nichts. */
+    try{ var ew = {}; SCHRITTE.forEach(function(s){ if(s.art==='skala' && werte[s.id]!=null) ew[s.id] = werte[s.id]; }); localStorage.setItem('typ_werte', JSON.stringify(ew)); }catch(e){}
     var text = zusammenfassung();
     /* Ramy 21.11.: Das Formular muss sofort als klarer, einfacher nächster Schritt erkennbar sein.
        Darum: Ergebnis „verschlossen“ zeigen (Neugier), Schritt-Leiste (fast fertig), nur ein Satz, dann direkt das Formular. */
