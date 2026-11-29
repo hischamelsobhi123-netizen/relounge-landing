@@ -882,6 +882,18 @@
     'offen': 'Noch offen – Deine Antworten zeigen kein eindeutiges Muster. Das ist nicht ungewöhnlich – manchmal liegt der Grund dort, wo man von außen nicht hinschaut. Genau das klären wir im Gespräch.'
   };
 
+  /* 29.11. (Liste 169): führendes Muster + mitlaufende Muster, gleiche Regel wie Seite 2 (danke-b.html ausWerten).
+     Meiste Punkte → mehr „Genau so“ → A vor C vor B; „OFFEN“ nur, wenn alle ≤ 2; mitlaufend = höchstens 2 Punkte dahinter.
+     Geht als typ_hauptmuster / typ_nebenmuster ins Formular – für beide Seiten (Auswertung). */
+  function hauptNeben(){
+    var p = {A:0,B:0,C:0}, g = {A:0,B:0,C:0}, RANG = {A:0, C:1, B:2};
+    SCHRITTE.forEach(function(s){ if(s.art==='skala'){ var v = +werte[s.id] || 0; p[s.typ] += v; if(v === 3) g[s.typ]++; } });
+    var r = ['A','B','C'].sort(function(x,y){ return (p[y]-p[x]) || (g[y]-g[x]) || (RANG[x]-RANG[y]); });
+    if(p[r[0]] <= 2) return {haupt:'OFFEN', neben:''};
+    return {haupt:r[0], neben:r.slice(1).filter(function(t){ return p[r[0]] - p[t] <= 2; }).join('-')};
+  }
+  function seiteNr(){ try{ var s = localStorage.getItem('seite_variante'); return /^[12]$/.test(s) ? s : ''; }catch(e){ return ''; } }
+
   /* Lesbare Zusammenfassung für Ramy (landet im Kontakt) */
   function zusammenfassung(){
     var p = punkte();
@@ -968,6 +980,11 @@
     p.set('typ_ergebnis', ERGEBNIS[m] || '');
     p.set('typ_quelle', quelle());
     p.set('typ_video', VIDEO);
+    /* 29.11.: Seite (1/2, nur bei aktiver Verteilung) + Muster nach Regel 169 → versteckte Felder seite_variante, typ_hauptmuster, typ_nebenmuster */
+    var hn = hauptNeben();
+    p.set('typ_hauptmuster', hn.haupt);
+    p.set('typ_nebenmuster', hn.neben);
+    if(seiteNr()) p.set('seite_variante', seiteNr());
     var ifr = document.createElement('iframe');
     ifr.src = 'https://api.leadconnectorhq.com/widget/form/'+FORM_ID+'?'+p.toString();
     ifr.id = 'inline-'+FORM_ID;
