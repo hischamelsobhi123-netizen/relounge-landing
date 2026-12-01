@@ -32,24 +32,50 @@
   var SPLIT_5050 = true;   /* 29.11.2026: eingeschaltet nach Testlauf (Ramy + Hischam „heute online“) */
   function zufall() { var a = new Uint8Array(1); try { crypto.getRandomValues(a); } catch (e) { a[0] = Math.floor(Math.random() * 256); } return (a[0] % 2) ? '2' : '1'; }
   function sv(neu) { try { if (neu === undefined) return localStorage.getItem('seite_variante') || ''; if (neu) localStorage.setItem('seite_variante', neu); else localStorage.removeItem('seite_variante'); } catch (e) {} return ''; }
+  /* 01.12. (Auftrag Hischam: iPhone in Instagram/Facebook ohne Kennzeichen): Das Los steht nicht mehr nur im localStorage.
+     Schreiben: window.SEITE_VARIANTE (immer) + localStorage + sessionStorage + Cookie (1 Tag, Pfad /) + window.name.
+     Lesen: localStorage → sessionStorage → Cookie → window.name (s= in der Adresse geht vorher, siehe SEITE_ZWANG). */
+  function losLesen() {
+    var v = sv();
+    if (!/^[12]$/.test(v)) { try { v = sessionStorage.getItem('seite_variante') || ''; } catch (e) { v = ''; } }
+    if (!/^[12]$/.test(v)) { v = (document.cookie.match(/(?:^|;\s*)seite_variante=([12])/) || [])[1] || ''; }
+    if (!/^[12]$/.test(v)) { v = ((window.name || '').match(/^seite_variante:([12])$/) || [])[1] || ''; }
+    return /^[12]$/.test(v) ? v : '';
+  }
+  function losSchreiben(v) {
+    if (!/^[12]$/.test(v)) return;
+    window.SEITE_VARIANTE = v;
+    sv(v);
+    try { sessionStorage.setItem('seite_variante', v); } catch (e) {}
+    try { document.cookie = 'seite_variante=' + v + '; path=/; max-age=86400; SameSite=Lax'; } catch (e) {}
+    try { if (!window.name || /^seite_variante:[12]$/.test(window.name)) window.name = 'seite_variante:' + v; } catch (e) {}
+  }
+  function losVergessen() {
+    sv(null); window.SEITE_VARIANTE = '';
+    try { sessionStorage.removeItem('seite_variante'); } catch (e) {}
+    try { document.cookie = 'seite_variante=; path=/; max-age=0; SameSite=Lax'; } catch (e) {}
+    try { if (/^seite_variante:[12]$/.test(window.name || '')) window.name = ''; } catch (e) {}
+  }
+  window.typLosSchreiben = losSchreiben;   /* die Testseite schreibt das Los beim Formular noch einmal überall hin */
   if (V6 && seiteRoh === 'lp.html') {
     try { localStorage.setItem('typ_weg', TEST_2 ? '2' : '1'); } catch (e) {}
     var LP_ZWANG = (location.search.match(/[?&]seite=([12])(&|$)/) || [])[1] || '';   /* 29.11. Test: /typ-test?seite=2 legt die Seite für dieses Gerät fest */
-    if (TEST_2) sv('2');
-    else if (LP_ZWANG) sv(LP_ZWANG);
-    else if (SPLIT_5050) { if (!/^[12]$/.test(sv())) sv(zufall()); }
-    else sv(null);
+    if (TEST_2) losSchreiben('2');
+    else if (LP_ZWANG) losSchreiben(LP_ZWANG);
+    else if (SPLIT_5050) { var los = losLesen(); losSchreiben(/^[12]$/.test(los) ? los : zufall()); }
+    else losVergessen();
   }
   var SEITE_ZWANG = (location.search.match(/[?&](?:s|seite)=([12])(&|$)/) || [])[1] || '';
-  if (V6 && seiteRoh === 'danke.html' && (SEITE_ZWANG || SPLIT_5050 || /^[12]$/.test(sv())) && !/\/typ-test-danke-2(\/|$)/.test(location.pathname)) {
+  if (V6 && seiteRoh === 'danke.html' && (SEITE_ZWANG || SPLIT_5050 || /^[12]$/.test(losLesen())) && !/\/typ-test-danke-2(\/|$)/.test(location.pathname)) {
     /* 29.11. nach Live-Prüfung: Verteilt wird NUR beim Test auf /typ-test (dort gesetzt, kommt als Feld nach GHL).
        Kurs-Eingang (typ_eingang = kurs) und Links ohne Seite (alte Kontakte, anderes Gerät) bleiben auf Seite 1 –
        sonst fehlt dort das Kurs-Tracking und das Feld seite_variante wäre leer. Nichts davon wird gemerkt. */
     var eing = ''; try { eing = localStorage.getItem('typ_eingang') || ''; } catch (e) {}
-    var s5 = SEITE_ZWANG || (eing === 'kurs' ? '1' : sv());
+    var s5 = SEITE_ZWANG || (eing === 'kurs' ? '1' : losLesen());
     var gemerkt = /^[12]$/.test(s5) && !!SEITE_ZWANG;
     if (!/^[12]$/.test(s5)) s5 = '1';
-    if (SPLIT_5050 && gemerkt && !/[?&]seite=/.test(location.search)) sv(s5);   /* ?seite= ist nur Vorschau und wird nicht gemerkt */
+    if (SPLIT_5050 && gemerkt && !/[?&]seite=/.test(location.search)) losSchreiben(s5);   /* ?seite= ist nur Vorschau und wird nicht gemerkt */
+    window.SEITE_VARIANTE = s5;   /* gezeigte Seite, für die Meldung der Ergebnisseite */
     url = base + (s5 === '2' ? 'v6/danke-b.html' : 'v6/danke.html');
     window.DANKE_FASSUNG = s5 === '2' ? 'b' : 'a';
   } else if (V6 && seiteRoh === 'danke.html') {

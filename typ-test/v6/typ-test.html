@@ -892,7 +892,15 @@
     if(p[r[0]] <= 2) return {haupt:'OFFEN', neben:''};
     return {haupt:r[0], neben:r.slice(1).filter(function(t){ return p[r[0]] - p[t] <= 2; }).join('-')};
   }
-  function seiteNr(){ try{ var s = localStorage.getItem('seite_variante'); return /^[12]$/.test(s) ? s : ''; }catch(e){ return ''; } }
+  /* 01.12. (Auftrag Hischam): zuerst das Los des Loaders aus der Seite (window.SEITE_VARIANTE), dann der Speicher.
+     So ist das Feld seite_variante auch gefüllt, wenn das Handy (iPhone in Instagram/Facebook) sich nichts merkt. */
+  function seiteNr(){
+    var s = /^[12]$/.test(window.SEITE_VARIANTE || '') ? window.SEITE_VARIANTE : '';
+    if(!s){ try{ s = localStorage.getItem('seite_variante') || ''; }catch(e){ s = ''; } }
+    return /^[12]$/.test(s) ? s : '';
+  }
+  /* Kleine Diagnose: klappt Schreiben und Lesen im localStorage? */
+  function speicherOk(){ try{ localStorage.setItem('typ_sp_probe', '1'); var ok = localStorage.getItem('typ_sp_probe') === '1'; localStorage.removeItem('typ_sp_probe'); return ok; }catch(e){ return false; } }
 
   /* Lesbare Zusammenfassung für Ramy (landet im Kontakt) */
   function zusammenfassung(){
@@ -909,8 +917,8 @@
   /* 28.11.: Welche Ergebnisseite diese Frau sieht (vom Loader verteilt, 50/50 je Gerät). Steht am Ende der
      Zusammenfassung („| Seite: 2“), damit ein GHL-Ablauf daraus das Feld seite_variante füllen kann. Ohne Verteilung: leer. */
   function seiteText(){
-    var s = ''; try{ s = localStorage.getItem('seite_variante') || ''; }catch(e){}
-    return /^[12]$/.test(s) ? ' | Seite: ' + s : '';
+    var s = seiteNr();
+    return (s ? ' | Seite: ' + s : '') + (speicherOk() ? '' : ' | Speicher: aus');
   }
 
   /* Herkunft aus der Adresse (utm_source=kw_typ, fb_ad, ig_bio …) */
@@ -984,7 +992,7 @@
     var hn = hauptNeben();
     p.set('typ_hauptmuster', hn.haupt);
     p.set('typ_nebenmuster', hn.neben || '-');   /* leer überschreibt in GHL alte Werte nicht → '-' = keins */
-    if(seiteNr()) p.set('seite_variante', seiteNr());
+    if(seiteNr()){ p.set('seite_variante', seiteNr()); try{ if(window.typLosSchreiben) window.typLosSchreiben(seiteNr()); }catch(e){} }   /* Los vor der Weiterleitung noch einmal überall hinschreiben */
     var ifr = document.createElement('iframe');
     ifr.src = 'https://api.leadconnectorhq.com/widget/form/'+FORM_ID+'?'+p.toString();
     ifr.id = 'inline-'+FORM_ID;

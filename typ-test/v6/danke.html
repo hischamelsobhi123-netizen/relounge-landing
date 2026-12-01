@@ -355,7 +355,8 @@
     if(!W || window.TYP_TESTMODUS) return;
     if(!(kontakt.c || kontakt.e || kontakt.t)) return;
     var daten = new URLSearchParams({ereignis: ereignis, kontakt: kontakt.c || '', email: kontakt.e || '', telefon: kontakt.t || '', vorname: kontakt.n || '', muster: mm, quelle: 'danke',
-      kurs_variante: kv, kurs_video: kvVideo, kurs_schlagwort: kv ? 'kurs-fassung-' + (kv === 'V' ? 'video' : 'test') : ''});
+      kurs_variante: kv, kurs_video: kvVideo, kurs_schlagwort: kv ? 'kurs-fassung-' + (kv === 'V' ? 'video' : 'test') : '',
+      seite_variante: (window.DANKE_FASSUNG || 'a') === 'b' ? '2' : '1'});   /* 01.12.: gezeigte Seite mitmelden (Seite 2 macht das schon) */
     try{ if(!(navigator.sendBeacon && navigator.sendBeacon(W, daten))) fetch(W, {method:'POST', body: daten, keepalive: true, mode:'no-cors'}); }catch(e){}
   }
   melde('danke_gesehen');
