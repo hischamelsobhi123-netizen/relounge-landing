@@ -88,7 +88,6 @@
 
 <div class="topbar"><div class="in">
   <div class="l"><img src="https://hischamelsobhi123-netizen.github.io/relounge-landing/assets-enm/logo-zfg.webp" width="200" height="112" alt="Zentrum für Gesundheit"> Zentrum für Gesundheit</div>
-  <a href="https://hischamelsobhi.de/typ-test-mehr">Hischams Kompaktkurs →</a>
 </div></div>
 
 <section class="hero">
@@ -206,9 +205,8 @@
   function nochNicht(id, v){
     fmelde('vf_noch_nicht', {vf_thema: antw.thema || '', vf_wann: antw.wann || ''});
     var box = document.getElementById('fragen');
-    box.innerHTML = '<div class="fnein"><div class="fk">Ganz in Ruhe</div><h2 style="margin-top:8px">Dann ist der Kurs jetzt der bessere Schritt</h2>'
-      + '<p>Ein 45-Minuten-Gespräch lohnt sich, wenn du über eine Begleitung sprechen willst. Bis dahin erklärt dir Hischam in seinem kostenlosen Kompaktkurs in drei kurzen Teilen, was hinter deinem Muster steckt. Unser Team meldet sich außerdem bei dir.</p>'
-      + '<a class="fk2" href="' + KURS + '">▶ Zum kostenlosen Kompaktkurs</a>'
+    box.innerHTML = '<div class="fnein"><div class="fk">Ganz in Ruhe</div><h2 style="margin-top:8px">Kein Problem – unser Team meldet sich</h2>'
+      + '<p>Ein 45-Minuten-Gespräch lohnt sich, wenn du über eine Begleitung sprechen willst. Bis dahin meldet sich unser Team bei dir, um dein Ergebnis mit dir zu besprechen.</p>'
       + '<button type="button" id="fneu">Doch, ich möchte über eine Begleitung sprechen</button></div>';
     document.getElementById('fneu').onclick = function(){ if(id === 'thema') antw.thema = ''; else antw.wann = ''; speichern(); fi = id === 'thema' ? 0 : 1; frage(); };
   }
