@@ -24,9 +24,17 @@
   try { localStorage.removeItem('danke_fassung'); } catch (e) {}  /* alte 50/50-Losung vergessen */
 
   /* 29.12.2026 (Hischam, PDF 383): neue Ergebnis-Seite „Mein Zuhause öffnen“ für alle (ersetzt Seite 1, Seite 2 und die 50/50-Verteilung).
-     ZUHAUSE_SEITE = false: alles wie bisher. Erst auf true, wenn in v6/danke-zuhause.html die Portal-Adresse steht und Ramy freigibt.
+     ZUHAUSE_SEITE = false: alles wie bisher. true: neue Seite für alle, aber nur, wenn unten auch die Portal-Adresse steht
+     (Sicherung: ohne https-Adresse bleibt alles wie bisher, sonst ginge der große Knopf ins Leere).
      Vorschau vorher: /typ-test?neu=1&test=1 oder /typ-test-danke?neu=1&test=1 */
   var ZUHAUSE_SEITE = false;
+  /* Alles, was von Vincent kommt, steht nur hier: Adresse, Feldnamen im Link, Werte für die Herkunft */
+  window.ZUHAUSE = {
+    url: window.ZUHAUSE_URL || '',
+    felder: {vorname: 'vorname', email: 'email', muster: 'muster', von: 'von'},
+    herkunft: {typ: 'typ', workshop: 'workshop'}
+  };
+  if (!/^https:\/\//.test(window.ZUHAUSE.url)) ZUHAUSE_SEITE = false;
   var NEU = ZUHAUSE_SEITE || /[?&]neu=1(&|$)/.test(location.search);
   /* Vorschau über die Formular-Weiterleitung hinweg behalten (nur dieser Tab) */
   try { if (NEU && !ZUHAUSE_SEITE) sessionStorage.setItem('typ_neu', '1'); else if (sessionStorage.getItem('typ_neu') === '1') NEU = true; } catch (e) {}

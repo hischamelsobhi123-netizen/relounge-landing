@@ -74,9 +74,9 @@
 <script>
 (function(){
   /* --- EINSTELLUNGEN --- */
-  /* Adresse und Feldnamen kommen von Vincent. Solange ZUHAUSE_URL leer ist, darf die Seite NICHT live gehen. */
-  var ZUHAUSE_URL = window.ZUHAUSE_URL || '';
-  var FELDER = {vorname:'vorname', email:'email', muster:'muster', von:'von'};
+  /* Portal-Adresse, Feldnamen und Herkunft stehen in loader.js (window.ZUHAUSE). Ohne Adresse schaltet der Loader die Seite nicht live. */
+  var Z = window.ZUHAUSE || {url:'', felder:{vorname:'vorname', email:'email', muster:'muster', von:'von'}, herkunft:{typ:'typ', workshop:'workshop'}};
+  var ZUHAUSE_URL = Z.url, FELDER = Z.felder;
   var MEDIA = window.V6_MEDIA || 'https://hischamelsobhi123-netizen.github.io/relounge-landing/typ-test/v6/media/';
   var TERMIN_URL = 'https://hischamelsobhi.de/typ-test-termin';
 
@@ -119,14 +119,14 @@
     if(kontakt.n) u.searchParams.set(FELDER.vorname, kontakt.n);
     if(kontakt.e) u.searchParams.set(FELDER.email, kontakt.e);
     if(m) u.searchParams.set(FELDER.muster, m);
-    u.searchParams.set(FELDER.von, von);
+    u.searchParams.set(FELDER.von, Z.herkunft[von]);
     z.href = u.toString();
   }
   z.addEventListener('click', function(ev){
     if(!ZUHAUSE_URL){
       ev.preventDefault();
       $('hinw').hidden = false;
-      $('hinw').textContent = 'Vorschau: Die Portal-Adresse von Vincent fehlt noch. Mitgegeben würden: Vorname ' + (kontakt.n || '(fehlt)') + ', E-Mail ' + (kontakt.e || '(fehlt)') + ', Muster ' + (m || '(fehlt)') + ', von=' + von + '.';
+      $('hinw').textContent = 'Vorschau: Die Portal-Adresse von Vincent fehlt noch. Mitgegeben würden: Vorname ' + (kontakt.n || '(fehlt)') + ', E-Mail ' + (kontakt.e || '(fehlt)') + ', Muster ' + (m || '(fehlt)') + ', ' + FELDER.von + '=' + Z.herkunft[von] + '.';
       return;
     }
     melde('danke_zuhause_klick'); px('TypZuhauseKlick');
