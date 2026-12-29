@@ -23,13 +23,29 @@
   var TEST_2 = /\/typ-test-2(\/|$)/.test(location.pathname);
   try { localStorage.removeItem('danke_fassung'); } catch (e) {}  /* alte 50/50-Losung vergessen */
 
+  /* 29.12.2026 (Hischam, PDF 383): neue Ergebnis-Seite „Mein Zuhause öffnen“ für alle (ersetzt Seite 1, Seite 2 und die 50/50-Verteilung).
+     ZUHAUSE_SEITE = false: alles wie bisher. Erst auf true, wenn in v6/danke-zuhause.html die Portal-Adresse steht und Ramy freigibt.
+     Vorschau vorher: /typ-test?neu=1&test=1 oder /typ-test-danke?neu=1&test=1 */
+  var ZUHAUSE_SEITE = false;
+  var NEU = ZUHAUSE_SEITE || /[?&]neu=1(&|$)/.test(location.search);
+  /* Vorschau über die Formular-Weiterleitung hinweg behalten (nur dieser Tab) */
+  try { if (NEU && !ZUHAUSE_SEITE) sessionStorage.setItem('typ_neu', '1'); else if (sessionStorage.getItem('typ_neu') === '1') NEU = true; } catch (e) {}
+  window.TYP_ZUHAUSE = NEU;   /* die Testseite passt damit ihre Sätze zum Ergebnis an */
+  /* Kennung ?von=workshop (Vincents Danke-Seite) bis zur Ergebnis-Seite merken. Test ohne Kennung = typ. */
+  if (seiteRoh === 'lp.html' || seiteRoh === 'kurs-start.html') {
+    var vonWert = /[?&]von=workshop(&|$)/.test(location.search) ? 'workshop' : 'typ';
+    window.TYP_VON = vonWert;
+    try { localStorage.setItem('typ_von', vonWert); } catch (e) {}
+    try { document.cookie = 'typ_von=' + vonWert + '; path=/; max-age=86400; SameSite=Lax'; } catch (e) {}
+  }
+
   /* 50/50 auf derselben Adresse (Ramy 28.11.: „die erste Website mit 50/50 abspielen“, Liste 169).
      SPLIT_5050 = false: alles wie bisher. true: Wer den Test auf /typ-test macht, bekommt einmal je Gerät
      Seite 1 (v6/danke.html) oder Seite 2 (v6/danke-b.html), gleiche Adresse /typ-test-danke, keine Weiterleitung.
      Die Seite steht in localStorage „seite_variante“ und am Ende der Test-Zusammenfassung („| Seite: 2“).
      Links aus Nachrichten (Ergebnispass): &s={{contact.seite_variante}} zeigt dieselbe Seite auf jedem Gerät.
      Vorschau ohne Verteilung: /typ-test-danke?seite=2&test=1 */
-  var SPLIT_5050 = true;   /* 29.11.2026: eingeschaltet nach Testlauf (Ramy + Hischam „heute online“) */
+  var SPLIT_5050 = !NEU;   /* 29.11.2026: eingeschaltet nach Testlauf (Ramy + Hischam „heute online“) */
   function zufall() { var a = new Uint8Array(1); try { crypto.getRandomValues(a); } catch (e) { a[0] = Math.floor(Math.random() * 256); } return (a[0] % 2) ? '2' : '1'; }
   function sv(neu) { try { if (neu === undefined) return localStorage.getItem('seite_variante') || ''; if (neu) localStorage.setItem('seite_variante', neu); else localStorage.removeItem('seite_variante'); } catch (e) {} return ''; }
   /* 01.12. (Auftrag Hischam: iPhone in Instagram/Facebook ohne Kennzeichen): Das Los steht nicht mehr nur im localStorage.
@@ -60,13 +76,16 @@
   if (V6 && seiteRoh === 'lp.html') {
     try { localStorage.setItem('typ_weg', TEST_2 ? '2' : '1'); } catch (e) {}
     var LP_ZWANG = (location.search.match(/[?&]seite=([12])(&|$)/) || [])[1] || '';   /* 29.11. Test: /typ-test?seite=2 legt die Seite für dieses Gerät fest */
-    if (TEST_2) losSchreiben('2');
+    if (NEU) losVergessen();   /* keine Seite 1/2 mehr, sonst startet in GHL die Seite-2-Strecke */
+    else if (TEST_2) losSchreiben('2');
     else if (LP_ZWANG) losSchreiben(LP_ZWANG);
     else if (SPLIT_5050) { var los = losLesen(); losSchreiben(/^[12]$/.test(los) ? los : zufall()); }
     else losVergessen();
   }
   var SEITE_ZWANG = (location.search.match(/[?&](?:s|seite)=([12])(&|$)/) || [])[1] || '';
-  if (V6 && seiteRoh === 'danke.html' && (SEITE_ZWANG || SPLIT_5050 || /^[12]$/.test(losLesen())) && !/\/typ-test-danke-2(\/|$)/.test(location.pathname)) {
+  if (V6 && seiteRoh === 'danke.html' && NEU) {
+    url = base + 'v6/danke-zuhause.html';
+  } else if (V6 && seiteRoh === 'danke.html' && (SEITE_ZWANG || SPLIT_5050 || /^[12]$/.test(losLesen())) && !/\/typ-test-danke-2(\/|$)/.test(location.pathname)) {
     /* 29.11. nach Live-Prüfung: Verteilt wird NUR beim Test auf /typ-test (dort gesetzt, kommt als Feld nach GHL).
        Kurs-Eingang (typ_eingang = kurs) und Links ohne Seite (alte Kontakte, anderes Gerät) bleiben auf Seite 1 –
        sonst fehlt dort das Kurs-Tracking und das Feld seite_variante wäre leer. Nichts davon wird gemerkt. */

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dein Ergebnis ist fertig | Facharzt Hischam El-Sobhi</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --bg:#ffffff; --ink:#132019; --muted:#5b6b64; --line:#e5ece8; --green:#22a35f; --green-d:#178048;
+    --sans:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-size:18px;}
+  img{max-width:100%;display:block;height:auto;}
+  .topbar{border-bottom:1px solid var(--line);}
+  .topbar .in{max-width:1120px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:9px;font-weight:800;font-size:.86rem;}
+  .topbar img{height:28px;width:auto;border-radius:5px;}
+  .erg{padding:18px 18px 34px;text-align:center;background:radial-gradient(620px 360px at 50% -10%,#e2f2e8,transparent 70%);}
+  .erg h1{font-weight:800;font-size:clamp(1.5rem,6.2vw,2.4rem);line-height:1.12;letter-spacing:-.015em;}
+  /* Video: Breite aus der Bildschirmhöhe, damit der Knopf darunter ohne Scrollen zu sehen ist (Hischam: „direkt hier unten“) */
+  .vwrap{position:relative;margin:14px auto 0;border-radius:18px;overflow:hidden;background:#0c1c16;box-shadow:0 20px 46px rgba(15,45,32,.24);
+    aspect-ratio:16/9;width:min(100%,820px,calc(54vh * 16 / 9));}
+  .vwrap.hoch{aspect-ratio:9/16;width:min(100%,calc(58vh * 9 / 16));}
+  .vwrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0c1c16;}
+  .start{position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(10,26,20,.18);cursor:pointer;display:flex;align-items:center;justify-content:center;}
+  .start i{width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.96);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 26px rgba(0,0,0,.4);}
+  .start i::before{content:"";border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent var(--green-d);margin-left:5px;}
+  .vfehl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;color:#fff;font-weight:700;font-size:.95rem;}
+  .haupt{display:block;width:100%;max-width:520px;margin:20px auto 0;padding:20px 18px;border-radius:18px;background:var(--green-d);color:#fff;text-decoration:none;font-weight:800;font-size:1.3rem;line-height:1.2;box-shadow:0 14px 32px rgba(23,128,72,.34);}
+  .haupt:hover{background:#126b3b;}
+  .neben{display:inline-block;margin-top:12px;padding:11px 22px;color:var(--green-d);font-weight:700;font-size:1rem;text-decoration:none;border:1px solid #b9d8c6;border-radius:12px;background:#fff;}
+  .neben:hover{background:#f1f8f4;}
+  .haupt:focus-visible,.neben:focus-visible,.start:focus-visible{outline:3px solid #e0ad3c;outline-offset:3px;}
+  .hinw{max-width:520px;margin:12px auto 0;padding:10px 14px;border-radius:10px;background:#fff4d6;color:#5d4300;font-size:.9rem;}
+  .foot{background:#0a1c14;color:rgba(255,255,255,.7);font-size:.84rem;padding:28px 20px;text-align:center;}
+  .foot a{color:rgba(255,255,255,.85);text-decoration:none;margin:0 7px;white-space:nowrap;}
+  .foot .hint{margin:12px auto 0;font-size:.74rem;opacity:.7;max-width:720px;}
+  [hidden]{display:none !important;}
+
+  /* GHL-Rahmen neutralisieren (wie auf der Test-Seite) */
+  html,body{margin:0 !important;padding:0 !important;background:var(--bg) !important}
+  .c-section,.c-row,.c-column,.c-wrapper,
+  .hl_page-creator--content,.hl_page-creator--row,.hl_page-creator--col,
+  .section-wrap,.row-wrap,.col-wrap,.fullSection,.fullRow,.fullColumn{
+    padding:0 !important;margin:0 !important;max-width:100% !important;width:100% !important;
+    background:transparent !important;border:0 !important}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="in"><img src="https://hischamelsobhi123-netizen.github.io/relounge-landing/assets-enm/logo-zfg.webp" width="200" height="112" alt="Zentrum für Gesundheit"> Zentrum für Gesundheit</div></div>
+
+<!-- 29.12.2026 (Hischam, PDF 383): Ergebnis-Seite neu. Kein langes Video, kein Muster-Text (zeigt das Zuhause).
+     Überschrift → Video T1 → „Mein Zuhause öffnen“ → „Termin wählen“. -->
+<section class="erg" id="top">
+  <h1>Dein Ergebnis ist fertig</h1>
+  <div class="vwrap" id="vwrap"></div>
+  <a class="haupt" id="zuhause" href="#">Mein Zuhause öffnen</a>
+  <p class="hinw" id="hinw" hidden></p>
+  <a class="neben" id="termin" href="https://hischamelsobhi.de/typ-test-termin">Termin wählen</a>
+</section>
+
+<div class="foot">
+  <div>
+    <a href="https://hischamelsobhi.de/impressum" target="_blank" rel="noopener">Impressum</a> ·
+    <a href="https://hischamelsobhi.de/datenschutz" target="_blank" rel="noopener">Datenschutz</a>
+  </div>
+  <div style="margin-top:12px"><b style="color:#fff">Zentrum für Gesundheit</b> · Hischam El-Sobhi · Facharzt für Allgemein- und Ernährungsmedizin</div>
+  <div class="hint">Die Typ-Analyse ist eine erste Orientierung und keine Diagnose. Sie ersetzt keine ärztliche Untersuchung. Keine Heilversprechen.</div>
+</div>
+
+
+<script>
+(function(){
+  /* --- EINSTELLUNGEN --- */
+  /* Adresse und Feldnamen kommen von Vincent. Solange ZUHAUSE_URL leer ist, darf die Seite NICHT live gehen. */
+  var ZUHAUSE_URL = window.ZUHAUSE_URL || '';
+  var FELDER = {vorname:'vorname', email:'email', muster:'muster', von:'von'};
+  var MEDIA = window.V6_MEDIA || 'https://hischamelsobhi123-netizen.github.io/relounge-landing/typ-test/v6/media/';
+  var TERMIN_URL = 'https://hischamelsobhi.de/typ-test-termin';
+
+  var $ = function(id){ return document.getElementById(id); };
+  var q = new URLSearchParams(location.search);
+  function lies(k){ try{ return localStorage.getItem(k) || ''; }catch(e){ return ''; } }
+
+  /* Nur echte Werte weitergeben, keine GHL-Platzhalter wie {{contact.email}} */
+  function echt(k, v){ v = String(v == null ? '' : v).trim(); if(!v || /[{}]|%7B|%7D|%25|^(null|undefined)$/i.test(v)) return ''; if(/^(e|email)$/.test(k) && !/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(v)) return ''; if(/^(t|phone)$/.test(k) && !/^\+?[\d\s\/().-]{6,}$/.test(v)) return ''; return v; }
+  var kontakt = {};
+  try{ kontakt = JSON.parse(lies('kurs_kontakt') || '{}') || {}; }catch(e){}
+  ['c','n','e','t'].forEach(function(k){ if(k in kontakt && !echt(k, kontakt[k])) delete kontakt[k]; });
+  [['c','c'],['contact_id','c'],['first_name','n'],['n','n'],['email','e'],['phone','t']].forEach(function(p){
+    var v = echt(p[1], q.get(p[0])); if(v) kontakt[p[1]] = v;
+  });
+
+  /* Muster: A, B, C, Mischung mit Bindestrich (A-B, A-C, B-C, A-B-C) oder OFFEN */
+  var m = String(q.get('m') || lies('typ_muster')).toUpperCase().replace(/[ +]/g, '-');
+  if(!/^(A|B|C|A-B|A-C|B-C|A-B-C|OFFEN)$/.test(m)) m = '';
+  if(m) kontakt.m = m.replace(/-/g, '+');
+  try{ localStorage.setItem('kurs_kontakt', JSON.stringify(kontakt)); }catch(e){}
+
+  /* Herkunft: workshop (Test über ?von=workshop geöffnet) oder typ */
+  var von = q.get('von') || lies('typ_von') || (document.cookie.match(/(?:^|;\s*)typ_von=(\w+)/) || [])[1] || '';
+  von = von === 'workshop' ? 'workshop' : 'typ';
+
+  function melde(ereignis){
+    var W = window.KURS_WEBHOOK || 'https://services.leadconnectorhq.com/hooks/rSmjF755vmdOhFQVTAVz/webhook-trigger/e8a534c2-d61a-4ab2-b1e2-d5a50d51f669';
+    if(window.TYP_TESTMODUS || !(kontakt.c || kontakt.e || kontakt.t)) return;
+    var d = new URLSearchParams({ereignis: ereignis, kontakt: kontakt.c || '', email: kontakt.e || '', telefon: kontakt.t || '', vorname: kontakt.n || '', muster: m, quelle: 'danke', von: von});
+    try{ if(!(navigator.sendBeacon && navigator.sendBeacon(W, d))) fetch(W, {method:'POST', body:d, keepalive:true, mode:'no-cors'}); }catch(e){}
+  }
+  function px(n){ try{ if(window.fbq) fbq('trackCustom', n); }catch(e){} }
+  melde('danke_gesehen');
+
+  /* Großer Knopf */
+  var z = $('zuhause');
+  if(ZUHAUSE_URL){
+    var u = new URL(ZUHAUSE_URL);
+    if(kontakt.n) u.searchParams.set(FELDER.vorname, kontakt.n);
+    if(kontakt.e) u.searchParams.set(FELDER.email, kontakt.e);
+    if(m) u.searchParams.set(FELDER.muster, m);
+    u.searchParams.set(FELDER.von, von);
+    z.href = u.toString();
+  }
+  z.addEventListener('click', function(ev){
+    if(!ZUHAUSE_URL){
+      ev.preventDefault();
+      $('hinw').hidden = false;
+      $('hinw').textContent = 'Vorschau: Die Portal-Adresse von Vincent fehlt noch. Mitgegeben würden: Vorname ' + (kontakt.n || '(fehlt)') + ', E-Mail ' + (kontakt.e || '(fehlt)') + ', Muster ' + (m || '(fehlt)') + ', von=' + von + '.';
+      return;
+    }
+    melde('danke_zuhause_klick'); px('TypZuhauseKlick');
+  });
+
+  /* Kleiner Knopf: bestehende Termin-Seite, Kalender vorausgefüllt */
+  var t = new URLSearchParams();
+  ['first_name','last_name','email','phone'].forEach(function(x){ var v = echt(x, q.get(x)); if(v) t.set(x, v); });
+  if(!t.get('first_name') && kontakt.n) t.set('first_name', kontakt.n);
+  if(!t.get('email') && kontakt.e) t.set('email', kontakt.e);
+  if(!t.get('phone') && kontakt.t) t.set('phone', kontakt.t);
+  if(m) t.set('m', m);
+  if(kontakt.c) t.set('c', kontakt.c);
+  t.set('von', 'ergebnis');
+  $('termin').href = TERMIN_URL + '?' + t;
+  $('termin').addEventListener('click', function(){ melde('danke_weg_termin'); px('TypVertiefungKlick'); });
+
+  /* Video T1: hochkant am Handy, sonst quer. Lädt erst beim Antippen. */
+  var hoch = window.matchMedia('(max-width:760px) and (orientation:portrait)').matches;
+  var w = $('vwrap'), datei = MEDIA + (hoch ? 't1-hoch' : 't1-quer');
+  if(hoch) w.classList.add('hoch');
+  var v = document.createElement('video');
+  v.poster = datei + '.jpg'; v.src = datei + '.mp4'; v.preload = 'none'; v.playsInline = true; v.setAttribute('playsinline','');
+  var s = document.createElement('button');
+  s.type = 'button'; s.className = 'start'; s.setAttribute('aria-label', 'Video abspielen'); s.innerHTML = '<i></i>';
+  w.appendChild(v); w.appendChild(s);
+  s.addEventListener('click', function(){
+    s.remove(); v.controls = true;
+    var p = v.play(); if(p && p.catch) p.catch(function(){});
+    melde('danke_video_start'); px('TypVideoStart');
+  });
+  v.addEventListener('error', function(){
+    if(w.querySelector('.vfehl')) return;
+    var f = document.createElement('div'); f.className = 'vfehl'; f.textContent = 'Das Video lädt gerade nicht. Lade die Seite bitte neu.'; w.appendChild(f);
+  });
+  var gem = {};
+  v.addEventListener('timeupdate', function(){
+    if(!v.duration) return; var p = v.currentTime / v.duration * 100;
+    [25,50,75,95].forEach(function(x){ if(p >= x && !gem[x]){ gem[x] = 1; px('TypVideo' + x); } });
+  });
+})();
+</script>
+
+<script>
+/* GHL-Rahmen aufbrechen (gleicher Fix wie auf der Test-Seite) */
+(function(){
+  function aufbrechen(){
+    var n = document.getElementById('top'); if(!n) return;
+    var tiefe = 0;
+    while (n && n.parentElement && tiefe < 12) {
+      n = n.parentElement;
+      if (n === document.body || n === document.documentElement) {
+        n.style.setProperty('margin','0','important'); n.style.setProperty('padding','0','important');
+        n.style.setProperty('background','var(--bg)','important'); break;
+      }
+      n.style.setProperty('padding','0','important'); n.style.setProperty('margin','0','important');
+      n.style.setProperty('max-width','100%','important'); n.style.setProperty('width','100%','important');
+      n.style.setProperty('background','transparent','important'); n.style.setProperty('border','0','important');
+      tiefe++;
+    }
+  }
+  aufbrechen();
+  document.addEventListener('DOMContentLoaded', aufbrechen);
+  window.addEventListener('load', aufbrechen);
+  setTimeout(aufbrechen, 400); setTimeout(aufbrechen, 1500);
+})();
+</script>
+</body>
+</html>
