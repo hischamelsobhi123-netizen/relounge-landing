@@ -58,4 +58,6 @@ Im Hauptordner des Repos `python -m http.server 8767` starten, dann:
 - `http://localhost:8767/januar-ergebnisseite/vorschau-ergebnis.html?neu=1&first_name=Maria&email=maria@example.com&m=B-C`
 - `http://localhost:8767/januar-ergebnisseite/vorschau-mit-probe-adresse.html?neu=1&m=A-B`
 
+Die Testseite zeigt in der Vorschau ein Übungs-Formular: Es verschickt nichts und führt direkt zur Ergebnis-Seite. Das echte Formular kommt mit `&echt=1`. Es fragt am PC oft nach einer Cloudflare-Prüfung, legt einen echten Kontakt an und leitet auf die **Live**-Ergebnis-Seite weiter, solange der Schalter aus ist.
+
 Nur zum Bauen: Den Ordner `januar-ergebnisseite` vor dem Merge nach `master` löschen.

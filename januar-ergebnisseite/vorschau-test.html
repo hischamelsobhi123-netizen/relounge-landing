@@ -1,2 +1,29 @@
 <!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Vorschau (lokal)</title>
-<script>window.V6_MEDIA='/typ-test/v6/media/';</script></head><body style="margin:0"><script src="/typ-test/loader.js" data-page="lp.html"></script></body></html>
+<script>window.V6_MEDIA='/typ-test/v6/media/';</script></head><body style="margin:0"><script src="/typ-test/loader.js" data-page="lp.html"></script>
+<script>
+/* Nur Vorschau: Das echte GoHighLevel-Formular wird durch ein Übungs-Formular ersetzt.
+   So geht der Weg bis zur Ergebnis-Seite ohne Cloudflare-Prüfung, und es entsteht kein echter Kontakt.
+   Es wird nichts verschickt. Mit &echt=1 in der Adresse erscheint wieder das echte Formular. */
+(function(){
+  var q = new URLSearchParams(location.search);
+  if(q.get('echt') === '1') return;
+  var stil = 'display:block;width:100%;box-sizing:border-box;font:inherit;font-size:18px;padding:12px;margin:6px 0 14px;border:1px solid #cbd5d1;border-radius:6px';
+  function ersetze(){
+    var box = document.getElementById('tForm');
+    if(!box || box.getAttribute('data-uebung') || !box.querySelector('iframe')) return;
+    box.setAttribute('data-uebung', '1');
+    box.innerHTML = '<form style="padding:18px;text-align:left">'
+      + '<p style="margin:0 0 14px;padding:10px 12px;background:#fff6db;border-radius:6px;font-size:16px"><b>Übungs-Formular (Vorschau).</b> Es wird nichts gespeichert oder verschickt.</p>'
+      + '<label>Vorname<input name="v" required value="Maria" style="' + stil + '"></label>'
+      + '<label>E-Mail<input name="e" type="email" required value="maria@example.com" style="' + stil + '"></label>'
+      + '<button style="width:100%;padding:16px;border:0;border-radius:8px;background:#155eef;color:#fff;font:inherit;font-size:18px;font-weight:700;cursor:pointer">Mein Ergebnis anzeigen →</button></form>';
+    box.querySelector('form').addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var ziel = new URLSearchParams({first_name: this.elements.v.value, email: this.elements.e.value});
+      if(window.TYP_ZUHAUSE) ziel.set('neu', '1');
+      location.href = 'vorschau-ergebnis.html?' + ziel.toString();
+    });
+  }
+  new MutationObserver(ersetze).observe(document.documentElement, {childList:true, subtree:true});
+})();
+</script></body></html>
