@@ -74,9 +74,8 @@
 <script>
 (function(){
   /* --- EINSTELLUNGEN --- */
-  /* Portal-Adresse, Feldnamen und Herkunft stehen in loader.js (window.ZUHAUSE). Ohne Adresse schaltet der Loader die Seite nicht live. */
-  var Z = window.ZUHAUSE || {url:'', felder:{vorname:'vorname', email:'email', muster:'muster', von:'von'}, herkunft:{typ:'typ', workshop:'workshop'}};
-  var ZUHAUSE_URL = Z.url, FELDER = Z.felder;
+  /* Die Portal-Adresse steht in loader.js (window.ZUHAUSE). Ohne Adresse schaltet der Loader die Seite nicht live. */
+  var ZUHAUSE_URL = (window.ZUHAUSE || {}).url || '';
   var MEDIA = window.V6_MEDIA || 'https://hischamelsobhi123-netizen.github.io/relounge-landing/typ-test/v6/media/';
   var TERMIN_URL = 'https://hischamelsobhi.de/typ-test-termin';
 
@@ -116,17 +115,18 @@
   var z = $('zuhause');
   if(ZUHAUSE_URL){
     var u = new URL(ZUHAUSE_URL);
-    if(kontakt.n) u.searchParams.set(FELDER.vorname, kontakt.n);
-    if(kontakt.e) u.searchParams.set(FELDER.email, kontakt.e);
-    if(m) u.searchParams.set(FELDER.muster, m);
-    u.searchParams.set(FELDER.von, Z.herkunft[von]);
+    /* Nur die Kennung mitgeben. Fehlt sie (anderes Gerät), zeigt das Portal eine kleine Anmeldung mit E-Mail. */
+    if(/^[A-Za-z0-9]{15,40}$/.test(kontakt.c || '')) u.searchParams.set('k', kontakt.c);
+    u.searchParams.set('von', 'typtest');
+    if(von === 'workshop') u.searchParams.set('a', 'workshop');
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'].forEach(function(x){ var w = echt(x, q.get(x)); if(w) u.searchParams.set(x, w); });
     z.href = u.toString();
   }
   z.addEventListener('click', function(ev){
     if(!ZUHAUSE_URL){
       ev.preventDefault();
       $('hinw').hidden = false;
-      $('hinw').textContent = 'Vorschau: Die Portal-Adresse von Vincent fehlt noch. Mitgegeben würden: Vorname ' + (kontakt.n || '(fehlt)') + ', E-Mail ' + (kontakt.e || '(fehlt)') + ', Muster ' + (m || '(fehlt)') + ', ' + FELDER.von + '=' + Z.herkunft[von] + '.';
+      $('hinw').textContent = 'Vorschau: Die Portal-Adresse fehlt noch.';
       return;
     }
     melde('danke_zuhause_klick'); px('TypZuhauseKlick');
