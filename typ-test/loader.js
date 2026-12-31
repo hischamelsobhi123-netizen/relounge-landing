@@ -27,12 +27,12 @@
      ZUHAUSE_SEITE = false: alles wie bisher. true: neue Seite für alle, aber nur, wenn unten auch die Portal-Adresse steht
      (Sicherung: ohne https-Adresse bleibt alles wie bisher, sonst ginge der große Knopf ins Leere).
      Vorschau vorher: /typ-test?neu=1&test=1 oder /typ-test-danke?neu=1&test=1 */
-  var ZUHAUSE_SEITE = false;
+  var ZUHAUSE_SEITE = true;   /* 31.12.2026: eingeschaltet (Vincent). Zurück zur alten Seite: false */
   /* Alles, was von Vincent kommt, steht nur hier: Adresse, Feldnamen im Link, Werte für die Herkunft */
   window.ZUHAUSE = {
-    url: window.ZUHAUSE_URL || '',
-    felder: {vorname: 'vorname', email: 'email', muster: 'muster', von: 'von'},
-    herkunft: {typ: 'typ', workshop: 'workshop'}
+    url: window.ZUHAUSE_URL || 'https://patient.hischamelsobhi.de/zuhause/start'
+    /* 31.12.2026 (Vincent): Im Link steht nur die Kontakt-Kennung aus GoHighLevel (k). Vorname, E-Mail und Muster
+       holt sich das Portal selbst, sie stehen nie in der Adresse. Herkunft immer von=typtest, Workshop-Frauen dazu a=workshop. */
   };
   if (!/^https:\/\//.test(window.ZUHAUSE.url)) ZUHAUSE_SEITE = false;
   var NEU = ZUHAUSE_SEITE || /[?&]neu=1(&|$)/.test(location.search);
