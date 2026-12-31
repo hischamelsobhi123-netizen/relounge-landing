@@ -393,7 +393,7 @@
 
       <div class="hcta reveal">
         <a class="cta big pulse" href="#test">Fragebogen starten →<small>3 kurze Kapitel · ca. 2–3 Minuten · kostenlos</small></a>
-        <span class="rr">🟢 <b>Dein Ergebnis siehst du sofort,</b> danach erklärt dir Hischam, was es bedeutet</span>
+        <span class="rr" id="rrErgebnis">🟢 <b>Dein Ergebnis siehst du sofort,</b> danach erklärt dir Hischam, was es bedeutet</span>
       </div>
     </div>
   </div>
@@ -568,8 +568,8 @@
     <h2 class="h">Was du vielleicht noch wissen willst</h2>
   </div>
   <div class="faq">
-    <details class="qa reveal"><summary>Was passiert nach dem Test?</summary><div class="a">Du siehst sofort, welches Muster bei dir vorne liegt, und Hischam erklärt dir in einem kurzen Video, was es bedeutet. Danach ruft dich unser Team zu deiner Wunschzeit an, um dein Ergebnis mit dir zu besprechen. Wenn du lieber selbst einen Termin wählst, geht das direkt auf der Ergebnisseite. Kostenlos und unverbindlich.</div></details>
-    <details class="qa reveal"><summary>Warum braucht ihr meine Kontaktdaten?</summary><div class="a">Damit wir dir dein Ergebnis schicken können. Unser Team meldet sich außerdem gern, um dein Ergebnis mit dir zu besprechen.</div></details>
+    <details class="qa reveal"><summary>Was passiert nach dem Test?</summary><div class="a" id="faqDanach">Du siehst sofort, welches Muster bei dir vorne liegt, und Hischam erklärt dir in einem kurzen Video, was es bedeutet. Danach ruft dich unser Team zu deiner Wunschzeit an, um dein Ergebnis mit dir zu besprechen. Wenn du lieber selbst einen Termin wählst, geht das direkt auf der Ergebnisseite. Kostenlos und unverbindlich.</div></details>
+    <details class="qa reveal"><summary>Warum braucht ihr meine Kontaktdaten?</summary><div class="a" id="faqDaten">Damit wir dir dein Ergebnis schicken können. Unser Team meldet sich außerdem gern, um dein Ergebnis mit dir zu besprechen.</div></details>
     <details class="qa reveal"><summary>Ist das wieder eine Diät?</summary><div class="a">Nein. Es ist eine ärztlich begleitete Betreuung mit gründlicher ärztlicher Untersuchung, persönlichem Plan und fester Begleitung — genau das, was Diäten nie leisten.</div></details>
     <details class="qa reveal"><summary>Muss ich mich zu etwas verpflichten?</summary><div class="a">Nein. Der Test und das Gespräch sind kostenlos. Alles Weitere entscheidest du in Ruhe.</div></details>
   </div>
@@ -912,6 +912,7 @@
       + ' | Ziel: '+(werte.ziel||[]).join(', ')
       + ' | Wichtig: '+(werte.wichtig||'-')+'/10'
       + ' | Einzelwerte: '+einzel
+      + (window.TYP_VON === 'workshop' ? ' | Von: workshop' : '')
       + seiteText();
   }
   /* 28.11.: Welche Ergebnisseite diese Frau sieht (vom Loader verteilt, 50/50 je Gerät). Steht am Ende der
@@ -924,7 +925,7 @@
   /* Herkunft aus der Adresse (utm_source=kw_typ, fb_ad, ig_bio …) */
   function quelle(){
     var p = new URLSearchParams(location.search);
-    return p.get('utm_source') || p.get('quelle') || 'direkt';
+    return p.get('utm_source') || p.get('quelle') || (window.TYP_VON === 'workshop' ? 'workshop' : 'direkt');
   }
 
   /* Formular vorwärmen: Sobald jemand den Test startet, lädt das GHL-Formular
@@ -963,10 +964,10 @@
        Darum: Ergebnis „verschlossen“ zeigen (Neugier), Schritt-Leiste (fast fertig), nur ein Satz, dann direkt das Formular. */
     var h = '<div class="tstep">'
       + '<div class="thead"><button type="button" class="tback on" id="tBack">← zurück</button><span>Letzter Schritt</span></div>'
-      + '<ol class="tschritte"><li class="ok">✓ Fragen</li><li class="jetzt">② Wohin schicken?</li><li>③ Dein Ergebnis</li></ol>'
+      + '<ol class="tschritte"><li class="ok">✓ Fragen</li><li class="jetzt">② '+(window.TYP_ZUHAUSE ? 'Für wen?' : 'Wohin schicken?')+'</li><li>③ Dein Ergebnis</li></ol>'
       + '<div class="tfertig"><div class="tlock"><b>'+(m==='offen'?'?':m.replace(/\+/g,''))+'</b><i>🔒</i></div>'
-      + '<div><div class="tft">Dein Ergebnis ist fertig</div><div class="tfs">Trag kurz ein, wohin wir es schicken dürfen – dann siehst du es sofort.</div></div></div>'
-      + '<p class="tform-p" style="margin-top:0">Nur <b>Vorname, Handy und E-Mail</b>. Danach erklärt dir Hischam im Video, was dein Muster bedeutet.</p>'
+      + '<div><div class="tft">Dein Ergebnis ist fertig</div><div class="tfs">Trag kurz ein, '+(window.TYP_ZUHAUSE ? 'für wen dein Ergebnis ist. Danach geht es direkt weiter.' : 'wohin wir es schicken dürfen – dann siehst du es sofort.')+'</div></div></div>'
+      + '<p class="tform-p" style="margin-top:0">Nur <b>Vorname, Handy und E-Mail</b>. '+(window.TYP_ZUHAUSE ? 'Dein Muster siehst du danach in deinem Zuhause.' : 'Danach erklärt dir Hischam im Video, was dein Muster bedeutet.')+'</p>'
       + '<div class="tformbox" id="tForm"></div>'
       + '<p class="tsicher">🔒 Vertraulich · kostenlos · kein Spam</p></div>';
     card.innerHTML = h;
@@ -992,7 +993,8 @@
     var hn = hauptNeben();
     p.set('typ_hauptmuster', hn.haupt);
     p.set('typ_nebenmuster', hn.neben || '-');   /* leer überschreibt in GHL alte Werte nicht → '-' = keins */
-    if(seiteNr()){ p.set('seite_variante', seiteNr()); try{ if(window.typLosSchreiben) window.typLosSchreiben(seiteNr()); }catch(e){} }   /* Los vor der Weiterleitung noch einmal überall hinschreiben */
+    if(window.TYP_ZUHAUSE) p.set('seite_variante', '-');   /* 29.12.: keine Seite 1/2 mehr. '-' überschreibt eine alte „2“ bei Frauen, die den Test noch einmal machen */
+    else if(seiteNr()){ p.set('seite_variante', seiteNr()); try{ if(window.typLosSchreiben) window.typLosSchreiben(seiteNr()); }catch(e){} }   /* Los vor der Weiterleitung noch einmal überall hinschreiben */
     var ifr = document.createElement('iframe');
     ifr.src = 'https://api.leadconnectorhq.com/widget/form/'+FORM_ID+'?'+p.toString();
     ifr.id = 'inline-'+FORM_ID;
@@ -1123,6 +1125,14 @@
   setTimeout(aufbrechen, 400);   /* GHL baut Teile nach */
   setTimeout(aufbrechen, 1500);
 })();
+</script>
+<script>
+/* 29.12.2026: neue Ergebnis-Seite. Das Muster steht nicht mehr auf der Ergebnis-Seite, sondern im Zuhause. */
+if(window.TYP_ZUHAUSE){
+  document.getElementById('rrErgebnis').innerHTML = '🟢 <b>Dein Ergebnis bekommst du direkt nach dem Test,</b> in deinem eigenen Bereich';
+  document.getElementById('faqDanach').textContent = 'Du öffnest mit einem Knopf dein Zuhause. Das ist ein Bereich nur für dich, dort siehst du dein Muster. Wenn du lieber gleich einen Termin wählst, geht das direkt auf der Ergebnisseite. Kostenlos und unverbindlich.';
+  document.getElementById('faqDaten').textContent = 'Damit dein Ergebnis in deinem Zuhause für dich bereitliegt. Unser Team meldet sich außerdem gern, um dein Ergebnis mit dir zu besprechen.';
+}
 </script>
 </body>
 </html>
